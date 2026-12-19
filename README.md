@@ -1,5 +1,7 @@
 # Pomodoro
 
+Für Windows und, als eigene App mit schwebendem Fenster, für das [Boox](#boox-android).
+
 Minimaler Pomodoro-Timer für Windows: ein kleines schwarzes Widget ohne Rahmen, in der
 Mitte nur **Start**. Alles andere steckt im Bearbeitungsmodus (Rechtsklick).
 Reines Python (Standardbibliothek + Tkinter), nichts nachzuinstallieren.
@@ -46,9 +48,44 @@ Unten rechts steht die heutige Lernzeit (nur Fokuszeit, keine Pausen).
   filterbar nach Aufgabe.
 - **Einträge** – Zeit nachtragen (z. B. Lernen ohne Laptop; negative Dauer zieht Zeit
   ab) und einzelne Einträge löschen, mit Rückgängig.
+- **Sync** – Abgleich mit dem Boox (siehe unten).
 
 ![Statistik](docs/statistik.png)
 ![Einträge](docs/eintraege.png)
+
+## Boox (Android)
+
+**[Pomodoro.apk herunterladen](https://github.com/josemiguel-bilen/Pomodoro/raw/HEAD/boox/Pomodoro.apk)**,
+auf dem Boox öffnen und installieren. Beim ersten Start „Über anderen Apps anzeigen“
+erlauben, dann bleibt der Timer als kleines Fenster über Anki und allen anderen Apps.
+
+- Fenster: antippen öffnet die App, am Text ziehen verschiebt es, × blendet es aus, bis
+  der Pomodoro endet oder die App wieder geöffnet wird.
+- Das Ende meldet ein Wecker mit Ton; das Fenster wird dabei schwarz. Kommt das Signal
+  zu spät, unter *Einstellungen* das Energiesparen für die App ausschalten.
+- Schwarz auf Weiß, Anzeige in Minuten: Der E-Ink-Bildschirm wird nur neu gezeichnet,
+  wenn sich etwas ändert.
+- Anders als am Laptop läuft der Timer bei ausgeschaltetem Bildschirm weiter.
+
+### Sync einrichten
+
+Beide Geräte gleichen Lernzeiten und Aufgaben über ein **privates** Repo `pomodoro-sync`
+in deinem GitHub-Konto ab. Ist es öffentlich, verweigert die App den Upload.
+
+1. Am Laptop: Rechtsklick → *Bearbeiten → Sync* und den drei Schritten folgen.
+2. Auf dem Boox: *Einstellungen → Abgleich mit dem Laptop*. Das Repo gibt es dann schon,
+   also nur einen zweiten Schlüssel erstellen und einfügen.
+
+Die Schlüssel gelten ein Jahr. Danach meldet die App, dass ein neuer nötig ist.
+
+### APK neu bauen
+
+GitHub Actions baut und testet bei jeder Änderung unter `boox/` und legt die unsignierte
+APK in den Branch `ci-output`. Signiert wird auf dem Laptop, dort liegt der Schlüssel:
+
+```
+python tools/sign_apk.py app-release-unsigned.apk boox/Pomodoro.apk
+```
 
 ## Zuverlässigkeit
 
@@ -68,6 +105,7 @@ Alles liegt in `%APPDATA%\MinimalPomodoro`:
 |---|---|
 | `config.json` | Einstellungen |
 | `sessions.jsonl` | Statistik, ein Eintrag pro Pomodoro/Nachtrag |
+| `sync.json`, `remote.json`, `deleted.json` | Sync: Schlüssel (verschlüsselt), Zeiten der anderen Geräte, gelöschte Einträge |
 | `current.json` | laufender Pomodoro (nur während er läuft) |
 | `ereignisse.log` | Fehler, Hänger, Wiederherstellungen |
 

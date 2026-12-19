@@ -8,6 +8,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -115,18 +116,18 @@ public final class MainActivity extends Activity {
         LinearLayout bar = Ui.row(this);
         for (String[] t : TABS) {
             boolean on = t[0].equals(tab);
-            TextView b = Ui.text(this, t[1], 17, on);
+            TextView b = Ui.fit(Ui.text(this, t[1], 17, on), 10, 17);
             b.setGravity(Gravity.CENTER);
-            b.setMinHeight(Ui.dp(this, 56));
+            b.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
             if (on) b.setPaintFlags(b.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
             b.setOnClickListener(v -> show(t[0]));
-            bar.addView(b, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            bar.addView(b, new LinearLayout.LayoutParams(0, Ui.dp(this, 56), t[1].length() + 4));
         }
         root.addView(bar);
         root.addView(line());
 
         page = column();
-        int p = Ui.dp(this, 24);
+        int p = Ui.dp(this, narrow() ? 16 : 24);
         page.setPadding(p, p, p, p);
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
@@ -146,6 +147,17 @@ public final class MainActivity extends Activity {
         tab = t;
         build();
         if (!t.equals("timer")) Sync.start(this);
+    }
+
+    /** Schmales Fenster, z. B. im Split-Screen. */
+    private boolean narrow() {
+        return getResources().getConfiguration().screenWidthDp < 520;
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        build();
     }
 
     private LinearLayout column() {
@@ -255,7 +267,12 @@ public final class MainActivity extends Activity {
         long left = timing ? Stats.minutesLeft(Engine.remaining(this)) : 0;
         String big = timing ? left + " min" : phase.equals("choice") ? "Fertig" : phase.equals("pick") ? "Break"
                 : Ui.num(Store.minutes(this, "focus")) + " min";
-        addWrapped(Ui.text(this, big, 88, false), 16);
+        boolean low = getResources().getConfiguration().screenHeightDp < 560;
+        TextView time = Ui.fit(Ui.text(this, big, 88, false), 40, low ? 60 : 96);
+        time.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(FILL, Ui.dp(this, low ? 84 : 130));
+        tp.topMargin = Ui.dp(this, low ? 4 : 16);
+        page.addView(time, tp);
         String under = !timing ? "" : !running ? "pausiert"
                 : "bis " + DateFormat.getTimeFormat(this).format(new Date(Engine.end(this)));
         addWrapped(Ui.text(this, under, 20, false), 4);
@@ -277,7 +294,7 @@ public final class MainActivity extends Activity {
                 action(row, running ? "Pause" : "Weiter", running ? "pause" : "resume", !running);
                 action(row, phase.equals("focus") ? "Stop" : "Skip", phase.equals("focus") ? "stop" : "skip", false);
         }
-        addWrapped(row, 28);
+        addWrapped(row, low ? 12 : 28);
 
         page.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1));
         addWrapped(Ui.text(this, "heute " + Stats.hm(Engine.todayMinutes(this)), 20, true), 24);
@@ -288,8 +305,8 @@ public final class MainActivity extends Activity {
     }
 
     private void action(LinearLayout row, String text, String act, boolean primary) {
-        row.addView(Ui.button(this, text, 26, primary, false, () -> Engine.act(this, act)),
-                Ui.wrap(this, row.getChildCount() == 0 ? 0 : 16, 0));
+        row.addView(Ui.button(this, text, narrow() ? 20 : 26, primary, false, () -> Engine.act(this, act)),
+                Ui.wrap(this, row.getChildCount() == 0 ? 0 : narrow() ? 8 : 16, 0));
     }
 
     // ---------------------------------------------------------- Statistik --
@@ -313,15 +330,16 @@ public final class MainActivity extends Activity {
         String[][] cells = {
                 {Stats.hm(Stats.day(days, today)), "heute"},
                 {Stats.hm(Stats.week(days, today)), "diese Woche"},
-                {streak[0] + (streak[0] == 1 ? " Tag" : " Tage"), "Streak · Rekord " + streak[1]},
-                {Stats.hm(Stats.average(days, today, 30)), "Ø pro Tag (30 Tage)"},
+                {streak[0] + (streak[0] == 1 ? " Tag Streak" : " Tage Streak"), "Rekord " + streak[1]},
+                {Stats.hm(Stats.average(days, today, 30)), "Ø pro Tag"},
                 {Stats.hm(Stats.average(days, today, 56) * 7), "Ø pro Woche"},
                 {Integer.toString(days.size()), "aktive Tage"}};
-        for (int r = 0; r < 2; r++) {
+        int cols = narrow() ? 2 : 3;
+        for (int r = 0; r < cells.length / cols; r++) {
             LinearLayout row = Ui.row(this);
-            for (int k = r * 3; k < r * 3 + 3; k++) {
+            for (int k = r * cols; k < (r + 1) * cols; k++) {
                 LinearLayout cell = column();
-                cell.addView(Ui.text(this, cells[k][0], 26, true));
+                cell.addView(Ui.text(this, cells[k][0], narrow() ? 22 : 26, true));
                 cell.addView(Ui.text(this, cells[k][1], 14, false));
                 row.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             }
@@ -332,14 +350,14 @@ public final class MainActivity extends Activity {
         page.addView(new BarView(this, days), new LinearLayout.LayoutParams(FILL, Ui.dp(this, 200)));
 
         heading("Pro Aufgabe");
-        tableRow(true, "", "heute", "Woche", "Ø Woche", "Ziel heute");
+        tableRow(true, "", "heute", "Woche", "Ø/Wo.", "Ziel");
         for (int i = 0; i < tasks.length(); i++) {
             JSONObject t = tasks.optJSONObject(i);
             TreeMap<LocalDate, Double> d = Stats.daily(all, t.optString("id"));
             double goal = t.optDouble("goal", 0) * 60, done = Stats.day(d, today);
             tableRow(false, t.optString("name"), Stats.hm(done), Stats.hm(Stats.week(d, today)),
                     Stats.hm(Stats.average(d, today, 56) * 7),
-                    goal > 0 ? Math.round(done / goal * 100) + " % von " + Stats.hm(goal) : "–");
+                    goal > 0 ? Math.round(done / goal * 100) + " % von " + Ui.num(goal / 60) + "h" : "–");
         }
         if (Sync.connected(this)) {
             TextView s = Ui.text(this, syncText(), 14, false);
@@ -358,7 +376,7 @@ public final class MainActivity extends Activity {
     private void tableRow(boolean head, String... cells) {
         LinearLayout row = Ui.row(this);
         for (int i = 0; i < cells.length; i++) {
-            TextView t = Ui.text(this, cells[i], head ? 14 : 17, !head && i == 0);
+            TextView t = Ui.text(this, cells[i], head || narrow() ? 14 : 17, !head && i == 0);
             t.setPadding(0, 0, Ui.dp(this, 8), 0);
             row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT,
                     i == 0 || i == cells.length - 1 ? 1.5f : 1));
@@ -393,10 +411,10 @@ public final class MainActivity extends Activity {
             newTask = id;
             build();
         })), Ui.wrap(this, 10, 0));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        lp.leftMargin = Ui.dp(this, 10);
-        row.addView(dur, lp);
-        row.addView(button("Hinzufügen", true, () -> {
+        add(row, 12);
+        LinearLayout row2 = Ui.row(this);
+        row2.addView(dur, new LinearLayout.LayoutParams(Ui.dp(this, 140), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row2.addView(button("Hinzufügen", true, () -> {
             double min;
             try {
                 min = Stats.duration(dur.getText().toString());
@@ -410,7 +428,7 @@ public final class MainActivity extends Activity {
             Sync.start(this);
             build();
         }), Ui.wrap(this, 10, 0));
-        add(row, 12);
+        add(row2, 10);
 
         heading("Letzte Einträge");
         List<Entry> all = Store.entries(this);
@@ -424,7 +442,7 @@ public final class MainActivity extends Activity {
                     e.kind + (e.device == null ? "" : " · " + e.device)};
             float[] w = {1.5f, 1.3f, 1, 1.7f};
             for (int i = 0; i < c.length; i++)
-                r.addView(Ui.text(this, c[i], 16, i == 2),
+                r.addView(Ui.text(this, c[i], narrow() ? 14 : 16, i == 2),
                         new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, w[i]));
             TextView x = Ui.text(this, "✕", 18, false);
             x.setGravity(Gravity.CENTER);
@@ -454,7 +472,7 @@ public final class MainActivity extends Activity {
         SharedPreferences p = Store.prefs(this);
         heading("Dauer in Minuten");
         LinearLayout row = Ui.row(this);
-        String[][] fields = {{"focus", "Pomodoro"}, {"short", "Short Break"}, {"long", "Long Break"}};
+        String[][] fields = {{"focus", "Pomodoro"}, {"short", "Short"}, {"long", "Long"}};
         for (String[] f : fields)
             field(row, f[1], Ui.num(Store.minutes(this, f[0])), s -> {
                 try {
@@ -466,7 +484,7 @@ public final class MainActivity extends Activity {
                     return false;
                 }
             });
-        field(row, "Long Break nach", Integer.toString(p.getInt("long_every", 4)), s -> {
+        field(row, "Long nach", Integer.toString(p.getInt("long_every", 4)), s -> {
             try {
                 int v = Integer.parseInt(s);
                 if (v < 0 || v > 20) return false;
@@ -477,6 +495,7 @@ public final class MainActivity extends Activity {
             }
         });
         add(row, 8);
+        note("Long Break vorschlagen nach so vielen Pomodoros, 0 = nie.");
 
         heading("Signal und Fenster");
         LinearLayout tone = Ui.row(this);
@@ -487,10 +506,10 @@ public final class MainActivity extends Activity {
         add(check("Kleines Fenster über anderen Apps", p.getBoolean("overlay", true),
                 on -> p.edit().putBoolean("overlay", on).commit()), 8);
         if (!TimerService.canFloat(this))
-            addWrapped(button("„Über anderen Apps anzeigen“ erlauben", true, this::askOverlay), 8);
+            addWrapped(button("Fenster erlauben", true, this::askOverlay), 8);
         if (!getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName())) {
             note("Damit das Signal pünktlich kommt, sollte Android die App nicht schlafen legen.");
-            addWrapped(button("Energiesparen für diese App ausschalten", false, () -> open(
+            addWrapped(button("Energiesparen ausschalten", false, () -> open(
                     new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
                             Uri.parse("package:" + getPackageName())))), 8);
         }

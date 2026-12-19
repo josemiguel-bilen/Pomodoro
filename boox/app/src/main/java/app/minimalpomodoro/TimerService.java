@@ -47,6 +47,11 @@ public final class TimerService extends Service {
         }
     };
 
+    /** Für den Test-Build: Das Fenster ist für Testwerkzeuge sonst unsichtbar. */
+    static LinearLayout currentWindow() {
+        return instance == null ? null : instance.window;
+    }
+
     static boolean canFloat(Context c) {
         return Settings.canDrawOverlays(c);
     }

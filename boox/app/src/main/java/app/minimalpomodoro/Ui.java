@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -47,6 +48,13 @@ final class Ui {
         b.setSingleLine(true);
         b.setOnClickListener(v -> action.run());
         return b;
+    }
+
+    /** Einzeilig; wird bei wenig Platz kleiner statt umzubrechen. Braucht eine feste Höhe. */
+    static TextView fit(TextView t, int minSp, int maxSp) {
+        t.setSingleLine(true);
+        t.setAutoSizeTextTypeUniformWithConfiguration(minSp, maxSp, 1, TypedValue.COMPLEX_UNIT_SP);
+        return t;
     }
 
     static LinearLayout row(Context c) {

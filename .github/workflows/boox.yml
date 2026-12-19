@@ -31,6 +31,11 @@ jobs:
           gradle -p boox testDebugUnitTest lintDebug assembleDebug assembleRelease --console=plain 2>&1 | tee out/build.log
           cp boox/app/build/outputs/apk/debug/app-debug.apk out/
           cp boox/app/build/outputs/apk/release/app-release-unsigned.apk out/
+      - name: Signierte APK im Repo prüfen
+        if: hashFiles('boox/Pomodoro.apk') != ''
+        run: |
+          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --verbose --print-certs boox/Pomodoro.apk | tee out/signature.txt
+          cp boox/Pomodoro.apk out/signed.apk
       - if: always()
         run: cp boox/app/build/reports/lint-results-debug.txt out/ 2>/dev/null || true
       - if: always()
@@ -57,6 +62,7 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
+          profile: Nexus 10   # großes Display, sonst begrenzt Android die Auflösung
           target: ${{ matrix.api == 35 && 'google_apis' || 'default' }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none

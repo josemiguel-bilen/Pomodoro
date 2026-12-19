@@ -99,6 +99,11 @@ def nodes():
 
 
 def find(text, pkg=PKG):
+    if window():   # in das schwebende Fenster kann uiautomator nicht hineinsehen
+        sh(f"am broadcast -n {PKG}/.DebugReceiver")
+        for n in data("window.json") or []:
+            if text in n[:2]:
+                return (*n, PKG)
     return next((n for n in nodes() if text in (n[0], n[1]) and n[4] == pkg), None)
 
 
@@ -122,7 +127,7 @@ def launch():
 
 
 def other_app():
-    sh("am start -W -a android.settings.SETTINGS")
+    sh("am start -W -a android.intent.action.DIAL")   # die Einstellungen blenden fremde Fenster aus
     time.sleep(1.5)
 
 
@@ -137,13 +142,17 @@ def phase():
 adb("wait-for-device")
 wait(lambda: sh("getprop sys.boot_completed").strip() == "1", 120)
 print("Android", sh("getprop ro.build.version.release").strip(), flush=True)
-sh("wm size 1860x2480; wm density 300")
+sh("wm size 1860x2480")
+sh("wm density 300")
+time.sleep(3)
+print(sh("wm size"), sh("wm density"), flush=True)
 for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
     sh(f"settings put global {k} 0")
 adb("install", "-r", "-g", APK, check=True)
 adb("logcat", "-c")
 
 # --- Erster Start ohne Fenster-Erlaubnis
+sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW deny")
 launch()
 check("Hinweis auf Fenster-Erlaubnis", wait(lambda: find("Erlauben")))
 shot("01-erster-start")
@@ -269,9 +278,17 @@ shot("09-einstellungen")
 sh("input swipe 900 2200 900 300 300")
 time.sleep(1)
 shot("10-einstellungen-unten")
-sh("wm density 420; wm size 1860x1240")   # Split-Screen-Höhe
+config(focus=25.0)
 tap("Timer")
-shot("11-geteilter-bildschirm")
+for name, size in (("11-halb-hoch", "930x2480"), ("12-halb-quer", "1860x1240"), ("13-quer", "2480x1860")):
+    sh(f"wm size {size}")
+    time.sleep(3)
+    shot(name)
+sh("wm size 930x2480")
+time.sleep(2)
+for t in ("Statistik", "Einträge", "Einstellungen"):
+    tap(t)
+    shot(f"14-halb-{t}")
 
 log = adb("logcat", "-d")
 (OUT / "logcat.txt").write_text("\n".join(x for x in log.splitlines()
