@@ -1,0 +1,21 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "app.minimalpomodoro"
+    compileSdk 34
+    defaultConfig {
+        applicationId "app.minimalpomodoro"
+        minSdk 28
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // Signiert wird auf dem Laptop (tools/sign_apk.py); der Schlüssel liegt nicht im Repo
+    buildTypes { release { minifyEnabled false } }
+}
+
+dependencies { testImplementation "junit:junit:4.13.2" }

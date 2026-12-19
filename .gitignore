@@ -8,3 +8,7 @@ dist/
 alt/
 Pomodoro-claude-pomodoro-timer-windows-ww2j8y/
 *.zip
+
+# Android
+.gradle/
+local.properties

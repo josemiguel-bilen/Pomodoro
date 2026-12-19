@@ -5,19 +5,25 @@
 Die GUI-Tests brauchen ein Display und werden sonst übersprungen.
 """
 
+import gc
 import json
 import os
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 os.environ.setdefault("POMODORO_DATA", tempfile.mkdtemp())
+gc.disable()   # Tk-Objekte nur im Hauptthread aufräumen, nicht in dem des Testservers
 
+import fake_github  # noqa: E402
 import pomodoro as p  # noqa: E402
+import pomodoro_sync as sync  # noqa: E402
 
 
 class TempData(unittest.TestCase):
@@ -38,6 +44,7 @@ class TempData(unittest.TestCase):
         p.LOG_PATH = d / "fehler.log"
 
     def tearDown(self):
+        gc.collect()
         for k, v in self._old.items():
             setattr(p, k, v)
         self._dir.cleanup()
@@ -54,12 +61,14 @@ class TestParsing(unittest.TestCase):
 
     def test_signed_duration(self):
         self.assertEqual(p.parse_signed_duration("90"), 90)
-        self.assertEqual(p.parse_signed_duration("1:30"), 1.5)
+        self.assertEqual(p.parse_signed_duration("1:30"), 90)   # h:mm
+        self.assertEqual(p.parse_signed_duration("1:00"), 60)
+        self.assertEqual(p.parse_signed_duration("-0:20"), -20)
         self.assertEqual(p.parse_signed_duration("1,5h"), 90)
         self.assertEqual(p.parse_signed_duration("2h"), 120)
         self.assertEqual(p.parse_signed_duration("-30"), -30)
         self.assertEqual(p.parse_signed_duration("45 min"), 45)
-        for bad in ["", "-", "0", "abc", "30h"]:
+        for bad in ["", "-", "0", "abc", "30h", "1:75", "25:00"]:
             with self.assertRaises(ValueError, msg=bad):
                 p.parse_signed_duration(bad)
 
@@ -157,6 +166,96 @@ class TestStorage(TempData):
         self.assertIn(b"\x89PNG", data)
 
 
+def boox(sessions, tasks=(), updated=0, deleted=()):
+    return json.dumps({"v": 1, "device": "boox", "tasks": list(tasks), "tasks_updated": updated,
+                       "deleted": list(deleted), "sessions": sessions}).encode()
+
+
+class TestSync(TempData):
+    def setUp(self):
+        super().setUp()
+        self.srv = fake_github.FakeGitHub()
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.addCleanup(self.srv.server_close)
+        self.addCleanup(self.srv.shutdown)
+        self.addCleanup(setattr, sync, "API", sync.API)
+        sync.API = self.srv.url
+        sync.store_token(p.DATA_DIR, fake_github.TOKEN)
+        self.own = sync.load_settings(p.DATA_DIR)["file"]
+        self.tasks = [{"id": "study", "name": "study", "goal": 2.0}]
+
+    def run_sync(self, updated=1.0):
+        return sync.run(p.DATA_DIR, p.read_session_lines(), self.tasks, updated)
+
+    def test_token_is_not_stored_in_plain_text(self):
+        text = (p.DATA_DIR / "sync.json").read_text()
+        self.assertNotIn(fake_github.TOKEN, text)
+
+    def test_upload_and_skip_when_unchanged(self):
+        p.SESSIONS_PATH.write_text('{"start": "2026-11-24T10:00:00", "min": 5}\n')  # ohne id
+        p.append_session({"start": "2026-11-24T11:00:00", "min": 25, "task": "study"})
+        self.run_sync()
+        up = self.srv.data(self.own)
+        self.assertEqual([s["min"] for s in up["sessions"]], [5, 25])
+        self.assertEqual([s["id"] for s in up["sessions"]], [s["_id"] for s in p.load_sessions()])
+        self.run_sync()
+        self.assertEqual(self.srv.puts, 1)
+
+    def test_merge_and_delete_both_ways(self):
+        p.append_session({"id": "l1", "start": "2026-11-24T11:00:00", "min": 25, "task": "study"})
+        self.srv.files["pomodoro-boox-1.json"] = boox(
+            [{"id": "b1", "start": "2026-11-24T12:00:00", "min": 50, "task": "study"},
+             {"id": "b2", "start": "2026-11-24T14:00:00", "min": 10, "task": "study"}])
+        self.assertTrue(self.run_sync()["changed"])
+        self.assertFalse(self.run_sync()["changed"])
+        self.assertEqual(p.daily_totals(p.load_sessions()), {date(2026, 11, 24): 85})
+        sync.set_deleted(p.DATA_DIR, "b2", True)          # hier gelöscht -> Boox erfährt es
+        self.run_sync()
+        self.assertEqual(self.srv.data(self.own)["deleted"], ["b2"])
+        self.srv.files["pomodoro-boox-1.json"] = boox(    # auf dem Boox gelöscht
+            [{"id": "b1", "start": "2026-11-24T12:00:00", "min": 50, "task": "study"}],
+            deleted=["l1"])
+        self.run_sync()
+        self.assertEqual([s["_id"] for s in p.load_sessions()], ["b1"])
+
+    def test_newer_tasks_win(self):
+        self.srv.files["pomodoro-boox-1.json"] = boox([], [{"id": "a", "name": "anki"}], 5)
+        self.assertEqual(self.run_sync(updated=1)["tasks"]["tasks"],
+                         [{"id": "a", "name": "anki", "goal": 0.0}])
+        self.assertIsNone(self.run_sync(updated=9)["tasks"])
+
+    def test_conflict_is_retried(self):
+        self.srv.conflicts = 1
+        self.run_sync()
+        self.assertEqual(self.srv.puts, 1)
+
+    def test_refuses_public_repo(self):
+        self.srv.private = False
+        with self.assertRaisesRegex(sync.SyncError, "öffentlich"):
+            self.run_sync()
+        self.assertEqual(self.srv.files, {})
+
+    def test_error_messages(self):
+        self.srv.exists = False
+        with self.assertRaisesRegex(sync.SyncError, "keinen Zugriff"):
+            self.run_sync()
+        sync.store_token(p.DATA_DIR, "falsch")
+        with self.assertRaisesRegex(sync.SyncError, "ungültig"):
+            self.run_sync()
+        sync.API = "http://127.0.0.1:1"
+        with self.assertRaisesRegex(sync.SyncError, "Keine Verbindung"):
+            self.run_sync()
+
+    def test_bad_remote_file_keeps_last_good_state(self):
+        self.srv.files["pomodoro-boox-1.json"] = boox(
+            [{"id": "b1", "start": "2026-11-24T12:00:00", "min": 50, "task": "study"}])
+        self.run_sync()
+        self.srv.files["pomodoro-boox-1.json"] = b"kaputt"
+        with self.assertRaises(sync.SyncError):
+            self.run_sync()
+        self.assertEqual(len(p.load_sessions()), 1)
+
+
 def _display_available():
     try:
         r = p.tk.Tk()
@@ -218,6 +317,43 @@ class TestApp(TempData):
         self.assertEqual(app.phase, "idle")
         s = p.load_sessions()[0]
         self.assertEqual((s["min"], s["task"], s.get("recovered")), (10, "work", True))
+
+    def test_recover_after_standby_is_paused(self):
+        p.write_current({"phase": "focus", "task": "study", "start": datetime.now().isoformat(),
+                         "duration": 3600, "running": True, "remaining": 1800,
+                         "clock": p.clock() - 10, "wall": time.time() - 7200})
+        app = self.make_app()
+        time.sleep(0.1)
+        app.update()
+        self.assertEqual((app.phase, app.running), ("focus", False))
+
+    def test_sync_updates_widget(self):
+        srv = fake_github.FakeGitHub()
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        self.addCleanup(setattr, sync, "API", sync.API)
+        sync.API = srv.url
+        srv.files["pomodoro-boox-1.json"] = boox(
+            [{"id": "b1", "start": datetime.now().isoformat(timespec="seconds"), "min": 30,
+              "task": "x1", "done": True}], [{"id": "x1", "name": "anki", "goal": 1}], 99)
+        app = self.make_app()
+        sync.store_token(p.DATA_DIR, fake_github.TOKEN)
+        app.open_edit("sync")
+        app._start_sync()
+        end = time.time() + 10
+        while app._sync_thread is not None and time.time() < end:
+            app.update()
+            time.sleep(0.02)
+        self.assertEqual(app.today_minutes(), 30)
+        self.assertEqual(app.cfg["tasks"], [{"id": "x1", "name": "anki", "goal": 1.0}])
+        self.assertEqual(app.cfg["active_task"], "x1")
+        # fremden Eintrag löschen und zurückholen
+        app.open_edit("history")
+        app.edit_window._delete_entry(p.load_sessions()[0])
+        self.assertEqual(app.today_minutes(), 0)
+        app.edit_window._undo_delete()
+        self.assertEqual(app.today_minutes(), 30)
 
     def test_recover_expired_focus_counts_fully(self):
         p.write_current({"phase": "focus", "task": "study", "start": datetime.now().isoformat(),

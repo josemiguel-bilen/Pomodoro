@@ -10,21 +10,26 @@ Entfernen:       pythonw pomodoro.py --uninstall
 
 from __future__ import annotations
 
+import gc
 import json
 import math
 import os
 import struct
 import subprocess
 import sys
+import threading
 import time
 import traceback
+import uuid
 import zlib
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import pomodoro_sync as sync
+
 APP_NAME = "Pomodoro"
-VERSION = "2.0"
+VERSION = "2.1"
 IS_WINDOWS = sys.platform.startswith("win")
 SCRIPT_PATH = Path(__file__).resolve()
 
@@ -133,6 +138,7 @@ DEFAULT_CONFIG = {
     "long_every": 4,
     "sound": True,
     "topmost": False,
+    "autostart": True,
     "theme": "Schwarz",
     "button": "#f5f5f5",
     "scale": 1.0,
@@ -141,6 +147,7 @@ DEFAULT_CONFIG = {
         {"id": "work", "name": "work", "goal": 0.0},
     ],
     "active_task": "study",
+    "tasks_updated": 1.0,   # wann die Aufgaben zuletzt geändert wurden (für den Sync)
     "pos": None,
     "edit_tab": "stats",
 }
@@ -246,6 +253,7 @@ class Palette:
 
 
 def append_session(entry: dict) -> bool:
+    entry.setdefault("id", uuid.uuid4().hex[:16])
     for attempt in range(3):  # OneDrive/Virenscanner sperren Dateien manchmal kurz
         try:
             DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -286,21 +294,47 @@ def read_current() -> dict | None:
         return None
 
 
-def load_sessions() -> list[dict]:
-    out: list[dict] = []
+def read_session_lines() -> list[str]:
     try:
-        lines = SESSIONS_PATH.read_text(encoding="utf-8").splitlines()
+        return SESSIONS_PATH.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        return []
+
+
+def load_sessions() -> list[dict]:
+    """Eigene Einträge plus die der anderen Geräte (letzter Sync), ohne gelöschte.
+
+    Eigene haben "_line" (Zeile in der Datei), fremde "_device".
+    """
+    try:
+        lines = read_session_lines()
     except OSError:
-        return out
+        lines = []
+    found: list[tuple[dict, str]] = []
     for n, line in enumerate(lines):
         try:
             s = json.loads(line)
+            s["_line"] = n
+            found.append((s, line))
+        except (ValueError, TypeError):
+            continue
+    for f in sync.remote_files(DATA_DIR).values():
+        data = f.get("data", {})
+        for s in data.get("sessions", []):
+            if isinstance(s, dict):
+                found.append(({**s, "_device": str(data.get("device") or "anderes Gerät")},
+                              json.dumps(s)))
+    deleted = sync.all_deleted(DATA_DIR)
+    out: list[dict] = []
+    for s, raw in found:
+        try:
+            s["_id"] = sync.ident(s, raw)
             s["_start"] = datetime.fromisoformat(s["start"])
             s["min"] = float(s.get("min", 0))
-            s["_line"] = n
-            out.append(s)
         except (ValueError, KeyError, TypeError):
             continue
+        if s["_id"] not in deleted:
+            out.append(s)
     return out
 
 
@@ -363,7 +397,7 @@ def parse_clock_time(text: str) -> tuple[int, int]:
 
 
 def parse_signed_duration(text: str) -> float:
-    """'90', '1:30', '1,5h', '-20' -> Minuten (negativ = Zeit abziehen)."""
+    """'90', '1:30' (h:mm), '1,5h', '-20' -> Minuten (negativ = Zeit abziehen)."""
     t = text.strip().lower().replace(" ", "").replace(",", ".")
     sign = -1.0 if t.startswith("-") else 1.0
     t = t.lstrip("+-")
@@ -371,6 +405,11 @@ def parse_signed_duration(text: str) -> float:
         t = t[:-3]
     if t.endswith("h"):
         minutes = float(t[:-1]) * 60
+    elif ":" in t:
+        hours, _, mins = t.partition(":")
+        if not 0 <= int(mins) < 60:
+            raise ValueError
+        minutes = int(hours or 0) * 60 + int(mins)
     else:
         minutes = parse_minutes(t)
     if not 0 < minutes <= 24 * 60:
@@ -700,8 +739,7 @@ def autostart_enabled() -> bool:
         import winreg
 
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
-            winreg.QueryValueEx(key, APP_NAME)
-            return True
+            return winreg.QueryValueEx(key, APP_NAME)[0] == launch_command()
     except OSError:
         return False
 
@@ -795,6 +833,10 @@ class PomodoroApp(tk.Tk):
         self._recover()
         self.render()
         self.after(1500, self.start_watchdog)
+        self._sync_thread: threading.Thread | None = None
+        self._sync_after = None
+        self._sync_result: dict | None = None
+        self.request_sync(4000)
 
     def destroy(self) -> None:
         try:   # offene after()-Aufrufe abbrechen, sonst meckert Tcl beim Beenden
@@ -818,6 +860,64 @@ class PomodoroApp(tk.Tk):
         """Nach manuellen Änderungen die Tageszeit neu einlesen."""
         self._today, self._today_min = date.today(), self._load_today()
         self.render()
+
+    # ------------------------------------------------------------- Sync --
+
+    def request_sync(self, delay_ms: int = 1500) -> None:
+        """Abgleich im Hintergrund anstoßen; mehrere Anstöße kurz nacheinander = einer."""
+        if not sync.connected(DATA_DIR):
+            return
+        if self._sync_after:
+            self.after_cancel(self._sync_after)
+        self._sync_after = self.after(delay_ms, self._start_sync)
+
+    def _sync_job(self) -> None:
+        # läuft im Thread: kein Tk hier
+        try:
+            self._sync_result = sync.run(DATA_DIR, read_session_lines(), self._sync_tasks[0],
+                                         self._sync_tasks[1])
+        except sync.SyncError as exc:
+            self._sync_result = {"error": str(exc)}
+        except Exception:   # nie still hängen bleiben
+            log_event("Sync-Fehler: " + traceback.format_exc())
+            self._sync_result = {"error": "Unerwarteter Fehler, siehe ereignisse.log."}
+
+    def _start_sync(self) -> None:
+        self._sync_after = None
+        if self._sync_thread is not None:   # läuft noch: danach noch einmal
+            self.request_sync(1500)
+            return
+        self._sync_tasks = (json.loads(json.dumps(self.cfg["tasks"])), self.cfg["tasks_updated"])
+        self._sync_result = None
+        self._sync_thread = threading.Thread(target=self._sync_job, daemon=True, name="sync")
+        gc.disable()   # Tk-Bilder dürfen nicht im Sync-Thread aufgeräumt werden
+        self._sync_thread.start()
+        self.after(200, self._poll_sync)
+
+    def _poll_sync(self) -> None:
+        if self._sync_thread is not None and self._sync_thread.is_alive():
+            self.after(200, self._poll_sync)
+            return
+        self._sync_thread = None
+        gc.enable()
+        result = self._sync_result or {}
+        newer = result.get("tasks")
+        if newer and newer["tasks_updated"] > self.cfg["tasks_updated"]:
+            self.cfg["tasks"][:] = newer["tasks"]
+            self.cfg["tasks_updated"] = newer["tasks_updated"]
+            if self.cfg["active_task"] not in {t["id"] for t in self.cfg["tasks"]}:
+                self.cfg["active_task"] = self.cfg["tasks"][0]["id"]
+            save_config(self.cfg)
+        if result.get("changed") or newer:
+            self.refresh_today()
+        if self.edit_window is not None:
+            self.edit_window.on_synced(bool(result.get("changed") or newer))
+
+    def tasks_changed(self) -> None:
+        """Aufgaben wurden hier bearbeitet: speichern und an die anderen Geräte geben."""
+        self.cfg["tasks_updated"] = round(time.time(), 3)
+        save_config(self.cfg)
+        self.request_sync(5000)
 
     def _setup_fonts(self) -> None:
         fams = set(tkfont.families())
@@ -1071,6 +1171,7 @@ class PomodoroApp(tk.Tk):
             if recovered:
                 entry["recovered"] = True
             append_session(entry)
+            self.request_sync()
             if date.today() != self._today:
                 self._today, self._today_min = date.today(), self._load_today()
             elif start.date() == self._today:
@@ -1125,6 +1226,8 @@ class PomodoroApp(tk.Tk):
         if not st.get("running"):
             gap = 0.0
         rem_now = remaining - gap
+        # Rechner war zwischendurch aus oder im Standby: nicht ungefragt weiterzählen
+        was_off = time.time() - float(st.get("wall", 0)) - (now - saved_clock) > 300
 
         if rebooted:
             # Rechner war aus: nur bis zum letzten gesicherten Stand zählen
@@ -1141,8 +1244,9 @@ class PomodoroApp(tk.Tk):
             self.break_kind = st.get("break_kind", "short")
             self.duration, self.remaining = duration, rem_now
             self.focus_started, self.focus_task = start, task
-            log_event(f"Fortgesetzt: {phase}, noch {rem_now / 60:.1f} min")
-            if st.get("running"):
+            log_event(f"Fortgesetzt{' (pausiert)' if was_off else ''}: {phase}, "
+                      f"noch {rem_now / 60:.1f} min")
+            if st.get("running") and not was_off:
                 self.after(50, self.resume)
             else:
                 self.running = False
@@ -1164,8 +1268,6 @@ class PomodoroApp(tk.Tk):
         """Hintergrund-Wächter: hängt das Fenster, wird neu gestartet (ohne Datenverlust)."""
         if not IS_WINDOWS:
             return
-        import threading
-
         try:
             hwnd = hwnd_of(self)
         except Exception:
@@ -1373,6 +1475,14 @@ class PomodoroApp(tk.Tk):
         save_config(self.cfg)
         self._cancel_tick()
         log_event("Beendet (Schließen)")
+        if sync.connected(DATA_DIR):   # letzte Zeiten noch hochladen, aber höchstens kurz warten
+            self.withdraw()
+            self.update_idletasks()
+            self._sync_tasks = (self.cfg["tasks"], self.cfg["tasks_updated"])
+            gc.disable()
+            t = threading.Thread(target=self._sync_job, daemon=True)
+            t.start()
+            t.join(8)
         self.destroy()
 
 
@@ -1381,7 +1491,7 @@ class PomodoroApp(tk.Tk):
 
 class EditWindow(tk.Toplevel):
     TABS = [("timer", "Timer"), ("tasks", "Aufgaben"), ("look", "Look"), ("stats", "Statistik"),
-            ("history", "Einträge")]
+            ("history", "Einträge"), ("sync", "Sync")]
 
     def __init__(self, app: PomodoroApp, tab: str) -> None:
         super().__init__(app)
@@ -1432,6 +1542,8 @@ class EditWindow(tk.Toplevel):
         self.cfg["edit_tab"] = key
         save_config(self.cfg)
         self.build()
+        if key in ("stats", "history"):
+            self.app.request_sync(100)
 
     def on_data_changed(self) -> None:
         if self.tab == "stats":
@@ -1439,6 +1551,11 @@ class EditWindow(tk.Toplevel):
                 self.build()
             except tk.TclError:
                 pass
+
+    def on_synced(self, changed: bool) -> None:
+        # Einträge/Aufgaben nicht neu aufbauen: dort könnte gerade getippt werden
+        if self.tab == "sync" or (changed and self.tab == "stats"):
+            self.build()
 
     def close(self) -> None:
         self.focus_set()  # offene Eingaben übernehmen
@@ -1570,6 +1687,8 @@ class EditWindow(tk.Toplevel):
 
         def set_auto(v):
             try:
+                self.cfg["autostart"] = v
+                save_config(self.cfg)
                 set_autostart(v)
                 status.configure(text="Startet ab jetzt bei der Anmeldung." if v
                                  else "Autostart ist aus.")
@@ -1620,8 +1739,9 @@ class EditWindow(tk.Toplevel):
                 text = text.strip()
                 if not text:
                     return False
-                t["name"] = text
-                save_config(self.cfg)
+                if t["name"] != text:
+                    t["name"] = text
+                    self.app.tasks_changed()
                 self.app.render()
                 return True
 
@@ -1633,6 +1753,7 @@ class EditWindow(tk.Toplevel):
 
             def set_goal(text, t=task):
                 text = text.strip().replace(",", ".")
+                old = t.get("goal")
                 if not text:
                     t["goal"] = 0.0
                 else:
@@ -1643,7 +1764,8 @@ class EditWindow(tk.Toplevel):
                     except ValueError:
                         return False
                     t["goal"] = v
-                save_config(self.cfg)
+                if t["goal"] != old:
+                    self.app.tasks_changed()
                 return True
 
             goal.bind("<KeyRelease>", lambda ev, e=goal, f=set_goal: self._validate(e, f))
@@ -1665,14 +1787,14 @@ class EditWindow(tk.Toplevel):
         while tid in ids:
             tid += "x"
         self.cfg["tasks"].append({"id": tid, "name": f"task {n}", "goal": 0.0})
-        save_config(self.cfg)
+        self.app.tasks_changed()
         self.build()
 
     def _delete_task(self, task) -> None:
         self.cfg["tasks"] = [t for t in self.cfg["tasks"] if t["id"] != task["id"]]
         if self.cfg["active_task"] == task["id"]:
             self.cfg["active_task"] = self.cfg["tasks"][0]["id"]
-        save_config(self.cfg)
+        self.app.tasks_changed()
         self.app.render()
         self.build()
 
@@ -1920,7 +2042,7 @@ class EditWindow(tk.Toplevel):
         form = getattr(self, "_hist_form", {"day": "heute", "time": "", "dur": ""})
         entries = {}
         for key, label, width in (("day", "Datum", 11), ("time", "Uhrzeit", 7),
-                                  ("dur", "Dauer (min oder 1:30)", 9)):
+                                  ("dur", "Dauer (min oder h:mm)", 9)):
             box = tk.Frame(row, bg=p.bg)
             box.pack(side="left", padx=(0, 14))
             tk.Label(box, text=label, bg=p.bg, fg=p.dim, font=(f, 9)).pack(anchor="w")
@@ -1963,7 +2085,7 @@ class EditWindow(tk.Toplevel):
             try:
                 minutes = parse_signed_duration(entries["dur"].get())
             except ValueError:
-                status.configure(text="Dauer bitte in Minuten, z. B. 90, 1:30, 1,5h oder -30.",
+                status.configure(text="Dauer bitte in Minuten, z. B. 90, 1:30 (h:mm), 1,5h oder -30.",
                                  fg="#e5533d")
                 return
             start = datetime.combine(day, datetime.min.time()).replace(hour=h, minute=m)
@@ -1978,6 +2100,7 @@ class EditWindow(tk.Toplevel):
                                  f"am {day.strftime('%d.%m.%Y')} {sign}." if ok
                                  else "Konnte nicht gespeichert werden.")
             self._hist_form = {"day": entries["day"].get(), "time": "", "dur": ""}
+            self.app.request_sync()
             self.app.refresh_today()
             self.build()
 
@@ -2008,6 +2131,8 @@ class EditWindow(tk.Toplevel):
         for r, s in enumerate(sessions[:limit]):
             kind = ("manuell" if s.get("manual") else "wiederhergestellt" if s.get("recovered")
                     else "Pomodoro" if s.get("done") else "gestoppt")
+            if s.get("_device"):
+                kind += f" · {s['_device']}"
             minutes = s["min"]
             dur = ("−" if minutes < 0 else "") + fmt_hm(abs(minutes))
             wd = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")[s["_start"].weekday()]
@@ -2035,11 +2160,12 @@ class EditWindow(tk.Toplevel):
 
     def _delete_entry(self, s) -> None:
         raw = {}
+        remote = "_line" not in s
 
         def edit(lines):
             n = s["_line"]
             try:   # nur löschen, wenn die Zeile noch genau dieser Eintrag ist
-                same = n < len(lines) and json.loads(lines[n]).get("start") == s["start"]
+                same = n < len(lines) and sync.ident(json.loads(lines[n]), lines[n]) == s["_id"]
             except ValueError:
                 same = False
             if same:
@@ -2047,23 +2173,98 @@ class EditWindow(tk.Toplevel):
                 return lines[:n] + lines[n + 1:]
             return lines
 
-        if rewrite_sessions(edit) and raw:
+        if remote:   # gehört einem anderen Gerät: nur als gelöscht markieren
+            sync.set_deleted(DATA_DIR, s["_id"], True)
+            raw = {"id": s["_id"], "line": s["_id"]}
+        if raw or (rewrite_sessions(edit) and raw):
             self._hist_undo = raw
             self._hist_status = (f"Eintrag gelöscht: {fmt_hm(abs(s['min']))} "
                                  f"{self.app.task_name(s.get('task'))} am "
                                  f"{s['_start'].strftime('%d.%m.%Y')}.")
             log_event(f"Eintrag gelöscht: {raw['line']}")
+        self.app.request_sync()
         self.app.refresh_today()
         self.build()
 
     def _undo_delete(self) -> None:
         raw = self._hist_undo
-        if raw:
+        if raw and "id" in raw:
+            sync.set_deleted(DATA_DIR, raw["id"], False)
+            self._hist_status = "Wiederhergestellt."
+        elif raw:
             rewrite_sessions(lambda lines: lines[:raw["pos"]] + [raw["line"]] + lines[raw["pos"]:])
             self._hist_status = "Wiederhergestellt."
         self._hist_undo = None
+        self.app.request_sync()
         self.app.refresh_today()
         self.build()
+
+    # -- Tab: Sync
+
+    def _tab_sync(self, body) -> None:
+        import webbrowser
+
+        p, f = self.p, self.app.f_ui
+        st = sync.load_settings(DATA_DIR)
+        self._section(body, "Abgleich mit dem Boox", top=0)
+        self._hint(body, "Deine Lernzeiten und Aufgaben werden über ein privates Repo in deinem "
+                         "GitHub-Konto abgeglichen. Ohne Verbindung zählt jedes Gerät für sich.")
+
+        if st.get("token"):
+            busy = self.app._sync_thread is not None
+            last = st.get("last")
+            text = ("Gleicht gerade ab …" if busy
+                    else st["error"] if st.get("error")
+                    else f"Verbunden mit {st.get('repo')}" if st.get("repo") else "Verbunden")
+            tk.Label(body, text=text, bg=p.bg, fg="#e5533d" if st.get("error") and not busy
+                     else p.fg, font=(f, 11), wraplength=int(540 * self.app.dpi),
+                     justify="left").pack(anchor="w", pady=(20, 0))
+            if last:
+                others = len(sync.remote_files(DATA_DIR))
+                self._hint(body, "Zuletzt abgeglichen: "
+                                 f"{datetime.fromisoformat(last).strftime('%d.%m. um %H:%M')} · "
+                                 + ("noch kein anderes Gerät" if not others else
+                                    "1 anderes Gerät" if others == 1 else
+                                    f"{others} andere Geräte"))
+            row = tk.Frame(body, bg=p.bg)
+            row.pack(anchor="w", pady=(16, 0))
+            self._flat_button(row, "Jetzt abgleichen", lambda: (
+                self.app._sync_thread or self.app._start_sync(), self.build()),
+                primary=True).pack(side="left", padx=(0, 8))
+            self._flat_button(row, "Trennen", lambda: (
+                sync.disconnect(DATA_DIR), self.build())).pack(side="left")
+            return
+
+        self._section(body, "1. Privates Repo anlegen", top=22)
+        self._hint(body, f"Der Name „{sync.REPO_NAME}“ ist schon ausgefüllt. "
+                         "„Private“ so lassen und bestätigen.")
+        self._flat_button(body, "Repo auf GitHub anlegen", lambda: webbrowser.open(
+            sync.NEW_REPO_URL)).pack(anchor="w", pady=(8, 0))
+        self._section(body, "2. Schlüssel erstellen", top=22)
+        self._hint(body, f"Bei „Repository access“ „Only select repositories“ und dann "
+                         f"„{sync.REPO_NAME}“ wählen, ganz unten erstellen und kopieren.")
+        self._flat_button(body, "Schlüssel auf GitHub erstellen", lambda: webbrowser.open(
+            sync.NEW_TOKEN_URL)).pack(anchor="w", pady=(8, 0))
+        self._section(body, "3. Schlüssel hier einfügen", top=22)
+        e = self._entry(body, "", width=46)
+        e.configure(show="•")
+        e.pack(anchor="w", ipady=5)
+
+        def connect(_e=None):
+            if not e.get().strip():
+                return
+            try:
+                sync.store_token(DATA_DIR, e.get())
+            except OSError as exc:
+                log_event(f"Schlüssel nicht gespeichert: {exc}")
+                return
+            self.app._start_sync()
+            self.build()
+
+        e.bind("<Return>", connect)
+        self._flat_button(body, "Verbinden", connect, primary=True).pack(anchor="w", pady=(10, 0))
+        self._hint(body, "Der Schlüssel wird verschlüsselt auf diesem Laptop gespeichert und "
+                         "gilt nur für dieses eine Repo.")
 
     def _set_filter(self, tid) -> None:
         self.stats_filter = tid
@@ -2094,7 +2295,7 @@ def main() -> None:
         marks = [ln for ln in EVENT_LOG.read_text(encoding="utf-8").splitlines()
                  if "  Start v" in ln or "  Beendet" in ln or "HÄNGER" in ln]
         if marks and "  Start v" in marks[-1] and "--restart" not in sys.argv:
-            log_event("Vorherige Sitzung endete unerwartet (Prozess beendet ohne Schließen)")
+            log_event("Vorherige Sitzung endete ohne Schließen (meist: Laptop heruntergefahren)")
     except OSError:
         pass
     log_event(f"Start v{VERSION} (pid {os.getpid()}{', nach Hänger' if '--restart' in sys.argv else ''})")
@@ -2107,6 +2308,14 @@ def main() -> None:
             except Exception:
                 pass
         app = PomodoroApp()
+        # Den Autostart trägt die App selbst ein: Ein Eintrag, den ein anderes Programm
+        # (z. B. eine Store-App) für sie anlegt, kann für Windows unsichtbar bleiben.
+        if app.cfg["autostart"] and not os.environ.get("POMODORO_DATA") and not autostart_enabled():
+            try:
+                set_autostart(True)
+                log_event("Autostart eingetragen")
+            except OSError as exc:
+                log_event(f"Autostart nicht eingetragen: {exc}")
         app.mainloop()
     except SystemExit:
         raise
