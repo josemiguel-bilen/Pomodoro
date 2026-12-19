@@ -148,11 +148,11 @@ time.sleep(3)
 print(sh("wm size"), sh("wm density"), flush=True)
 for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
     sh(f"settings put global {k} 0")
-adb("install", "-r", "-g", APK, check=True)
+adb("install", "-r", APK, check=True)
+sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")   # gibt es erst ab Android 13
 adb("logcat", "-c")
 
 # --- Erster Start ohne Fenster-Erlaubnis
-sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW deny")
 launch()
 check("Hinweis auf Fenster-Erlaubnis", wait(lambda: find("Erlauben")))
 shot("01-erster-start")
@@ -217,7 +217,7 @@ sh("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")
 config(focus=0.8)
 launch()
 tap("Start")
-adb("install", "-r", "-g", APK, check=True)
+adb("install", "-r", APK, check=True)
 check("Läuft nach App-Update weiter", wait(lambda: phase() == "choice", 70), prefs())
 check("Drei Einträge", len(data("sessions.json") or []) == 3)
 
@@ -289,6 +289,18 @@ time.sleep(2)
 for t in ("Statistik", "Einträge", "Einstellungen"):
     tap(t)
     shot(f"14-halb-{t}")
+
+# --- Die fertige, auf dem Laptop signierte APK
+signed = Path(APK).with_name("signed.apk")
+if signed.exists():
+    sh("wm size 1860x2480")
+    adb("uninstall", PKG)
+    adb("install", str(signed), check=True)
+    sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+    launch()
+    tap("Start")
+    check("Signierte APK läuft", wait(lambda: find("Pause")))
+    shot("15-signierte-apk")
 
 log = adb("logcat", "-d")
 (OUT / "logcat.txt").write_text("\n".join(x for x in log.splitlines()
