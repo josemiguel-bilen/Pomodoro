@@ -105,7 +105,8 @@ final class Sync {
 
         byte[] payload = new JSONObject().put("v", 1).put("device", "boox").put("tasks", Store.tasks(c))
                 .put("tasks_updated", Store.tasksUpdated(c)).put("deleted", Store.ownDeleted(c))
-                .put("sessions", Store.ownSessions(c)).toString().getBytes(StandardCharsets.UTF_8);
+                .put("sessions", Store.ownSessions(c))
+                .put("log", Diag.tail(c, 80)).toString().getBytes(StandardCharsets.UTF_8);
         Map<String, String> files;
         for (int attempt = 0; ; attempt++) {
             files = listing(token, repo);

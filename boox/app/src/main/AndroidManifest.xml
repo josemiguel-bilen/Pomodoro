@@ -11,6 +11,7 @@
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
     <application
+        android:name=".App"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="Pomodoro"
@@ -28,6 +29,7 @@
         </activity>
         <service android:name=".TimerService" android:exported="false" />
         <receiver android:name=".AlarmReceiver" android:exported="false" />
+        <receiver android:name=".WatchdogReceiver" android:exported="false" />
         <receiver android:name=".BootReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

@@ -1,5 +1,6 @@
 package app.minimalpomodoro;
 
+import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -15,6 +16,7 @@ import android.graphics.Point;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.text.format.DateFormat;
 import android.util.Log;
@@ -38,6 +40,21 @@ public final class TimerService extends Service {
     private WindowManager.LayoutParams params;
     private LinearLayout window;
     private String shown = "";
+
+    /** Entfernt das System das Fenster (statt uns), kurz danach neu zeigen. */
+    private final View.OnAttachStateChangeListener lost = new View.OnAttachStateChangeListener() {
+        @Override
+        public void onViewAttachedToWindow(View v) {}
+
+        @Override
+        public void onViewDetachedFromWindow(View v) {
+            if (v != window) return;
+            Diag.log(TimerService.this, "Fenster vom System entfernt, wird neu gezeigt");
+            window = null;
+            shown = "";
+            handler.postDelayed(refresh, 1500);
+        }
+    };
 
     /** Geht nach dem Aufwachen des Geräts sofort auf den richtigen Stand. */
     private final BroadcastReceiver wake = new BroadcastReceiver() {
@@ -65,13 +82,23 @@ public final class TimerService extends Service {
         return windowWanted(c) || !Engine.phase(c).equals("idle");
     }
 
+    /** Vom Wächter-Wecker: läuft der Dienst noch und steht das Fenster? */
+    static void check(Context c) {
+        if (instance != null) {
+            instance.refresh();
+        } else if (wanted(c)) {
+            Diag.log(c, "Wächter: Dienst fehlte, wird neu gestartet");
+            update(c);
+        }
+    }
+
     /** Dienst starten, falls er gebraucht wird; ein laufender passt sich über refresh() an. */
     static void update(Context c) {
         if (instance != null || !wanted(c)) return;
         try {
             c.startForegroundService(new Intent(c, TimerService.class));
         } catch (RuntimeException e) {   // aus dem Hintergrund evtl. verboten; der Wecker läuft trotzdem
-            Log.w("Pomodoro", "Dienst nicht gestartet", e);
+            Diag.log(c, "Dienst nicht gestartet: " + e);
         }
     }
 
@@ -83,6 +110,7 @@ public final class TimerService extends Service {
                 new NotificationChannel("timer", "Laufender Timer", NotificationManager.IMPORTANCE_LOW));
         registerReceiver(wake, new IntentFilter(Intent.ACTION_SCREEN_ON));
         Engine.listen(refresh);
+        Diag.log(this, "Dienst gestartet");
     }
 
     @Override
@@ -95,12 +123,19 @@ public final class TimerService extends Service {
 
     @Override
     public void onDestroy() {
+        Diag.log(this, "Dienst beendet" + (Engine.phase(this).equals("idle") ? "" : " (Phase " + Engine.phase(this) + ")"));
         if (instance == this) instance = null;
         Engine.unlisten(refresh);
         unregisterReceiver(wake);
         handler.removeCallbacksAndMessages(null);
         removeWindow();
         super.onDestroy();
+    }
+
+    @Override
+    public void onTaskRemoved(Intent root) {
+        Diag.log(this, "App aus der Übersicht entfernt");
+        super.onTaskRemoved(root);
     }
 
     @Override
@@ -114,6 +149,7 @@ public final class TimerService extends Service {
         if (!wanted(this)) {
             instance = null;
             removeWindow();
+            watch(false);
             stopForeground(STOP_FOREGROUND_REMOVE);
             stopSelf();
             return;
@@ -121,8 +157,30 @@ public final class TimerService extends Service {
         getSystemService(NotificationManager.class).notify(1, notification());
         if (windowWanted(this)) showWindow();
         else removeWindow();
+        watch(true);
         if (Engine.timing(this) && Engine.running(this))
             handler.postDelayed(refresh, Stats.untilNextMinute(Engine.remaining(this)) + 50);
+    }
+
+    /**
+     * Wächter-Wecker: Beendet das System (z. B. das Boox beim Aufräumen) den Prozess, startet er
+     * Dienst und Fenster neu. Solange alles läuft, wird er jede Minute weiter nach hinten geschoben
+     * und klingelt nie. Weckt das Gerät nicht auf, kommt aber sofort, wenn es wieder an ist.
+     */
+    private void watch(boolean on) {
+        AlarmManager am = getSystemService(AlarmManager.class);
+        PendingIntent pi = PendingIntent.getBroadcast(this, 4, new Intent(this, WatchdogReceiver.class),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        if (!on) {
+            am.cancel(pi);
+            return;
+        }
+        long at = SystemClock.elapsedRealtime() + (Engine.timing(this) && Engine.running(this) ? 75_000 : 300_000);
+        try {
+            am.setExact(AlarmManager.ELAPSED_REALTIME, at, pi);
+        } catch (SecurityException e) {
+            am.set(AlarmManager.ELAPSED_REALTIME, at, pi);
+        }
     }
 
     private Notification notification() {
@@ -215,8 +273,9 @@ public final class TimerService extends Service {
         params.setTitle("PomodoroWindow");
         try {
             wm.addView(window, params);
+            window.addOnAttachStateChangeListener(lost);
         } catch (RuntimeException e) {   // Erlaubnis gerade entzogen
-            Log.w("Pomodoro", "Fenster nicht gezeigt", e);
+            Diag.log(this, "Fenster nicht gezeigt: " + e);
             window = null;
         }
     }
@@ -227,8 +286,15 @@ public final class TimerService extends Service {
     }
 
     private void removeWindow() {
-        if (window != null) wm.removeView(window);
+        LinearLayout w = window;
         window = null;
+        if (w == null) return;
+        w.removeOnAttachStateChangeListener(lost);
+        try {
+            wm.removeView(w);
+        } catch (RuntimeException e) {   // war schon weg
+            Log.w("Pomodoro", "Fenster", e);
+        }
     }
 
     /** Am Text ziehen verschiebt das Fenster, Antippen öffnet die App. */

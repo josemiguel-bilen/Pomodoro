@@ -20,6 +20,14 @@ public final class DebugReceiver extends BroadcastReceiver {
         e.commit();
         if (i.hasExtra("api")) Sync.api = i.getStringExtra("api");
         if (i.hasExtra("sync")) Sync.start(c);
+        // so tun, als hätte das System Fenster oder Dienst beseitigt
+        if (i.hasExtra("drop_window") && TimerService.currentWindow() != null)
+            c.getSystemService(android.view.WindowManager.class).removeView(TimerService.currentWindow());
+        if (i.hasExtra("reset")) {
+            Store.prefs(c).edit().putString("phase", "idle").putBoolean("running", false).commit();
+            Engine.apply(c);
+        }
+        if (i.hasExtra("stop_service")) c.stopService(new Intent(c, TimerService.class));
         // Texte und Positionen des schwebenden Fensters für e2e.py
         LinearLayout w = TimerService.currentWindow();
         JSONArray out = new JSONArray();

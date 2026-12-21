@@ -221,6 +221,32 @@ adb("install", "-r", APK, check=True)
 check("Läuft nach App-Update weiter", wait(lambda: phase() == "choice", 70), prefs())
 check("Drei Einträge", len(data("sessions.json") or []) == 3)
 
+# --- Boox räumt auf: Fenster, Dienst oder ganzer Prozess verschwinden mitten im Pomodoro
+def diag():
+    return sh(f"run-as {PKG} cat files/ereignisse.log")
+
+
+config(focus=25.0)
+launch()
+tap("Start")
+other_app()
+check("Fenster während des Pomodoros", wait(window))
+config(drop_window="1")
+check("Vom System entferntes Fenster kommt zurück", wait(window, 10), diag()[-600:])
+check("Protokoll: Fenster entfernt", "Fenster vom System entfernt" in diag())
+config(stop_service="1")
+check("Fenster nach beendetem Dienst kurz weg", wait(lambda: not window(), 5))
+check("Wächter holt beendeten Dienst zurück", wait(window, 100), diag()[-600:])
+check("Protokoll: Wächter", "Wächter: Dienst fehlte" in diag())
+pid = sh(f"pidof {PKG}").strip()
+sh(f"kill -9 {pid}")
+check("Fenster nach beendetem Prozess wieder da", wait(lambda: sh(f"pidof {PKG}").strip() not in ("", pid)
+                                                   and window(), 100), diag()[-600:])
+check("Protokoll nennt Endgrund", "Vorher beendet" in diag(), diag()[-600:])
+check("Pomodoro läuft weiter", phase() == "focus" and prefs().get("running") == "true", prefs())
+print(diag()[-1500:], flush=True)
+config(reset="1")   # ohne Eintrag beenden, damit die Zählung unten stimmt
+
 # --- Sync mit dem echten Laptop-Code
 srv = fake_github.FakeGitHub(8765, "0.0.0.0")
 threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -238,6 +264,7 @@ check("Boox lädt Laptop-Zeiten", wait(lambda: len(data("remote.json") or {}) ==
 r = sync.run(lap, lines, tasks, 100.0)
 boox = [f["data"] for f in sync.remote_files(lap).values()]
 check("Laptop lädt Boox-Zeiten", len(boox) == 1 and len(boox[0]["sessions"]) == 3, boox)
+check("Boox-Protokoll kommt am Laptop an", "Dienst gestartet" in (boox[0].get("log") or "") if boox else False)
 check("Boox übernimmt Aufgaben vom Laptop", "Anki" in prefs().get("tasks", ""), prefs().get("tasks"))
 tap("Statistik")
 shot("07-statistik")

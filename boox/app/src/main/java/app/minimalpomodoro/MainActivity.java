@@ -513,7 +513,16 @@ public final class MainActivity extends Activity {
                     new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
                             Uri.parse("package:" + getPackageName())))), 8);
         }
-        note("Bleibt das Signal trotzdem aus: in den Boox-Einstellungen das Einfrieren dieser App ausschalten.");
+        if (Build.MANUFACTURER.toLowerCase(Locale.ROOT).contains("onyx")) {
+            note("Boox: Verschwindet das Fenster nach ein paar Minuten, friert das Boox die App ein. "
+                    + "Abhilfe: Einstellungen → Apps und Benachrichtigungen → Freeze-Einstellungen → "
+                    + "Pomodoro ausschalten. Außerdem das App-Symbol lange drücken → Optimieren → "
+                    + "„Im Hintergrund aktiv bleiben“ einschalten. Die Namen weichen je nach Firmware leicht ab.");
+            addWrapped(button("App-Einstellungen öffnen", false, () -> open(new Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())))), 8);
+        } else {
+            note("Bleibt das Signal trotzdem aus: das Einfrieren oder Aufräumen dieser App in den Geräteeinstellungen ausschalten.");
+        }
 
         heading("Aufgaben");
         JSONArray tasks = Store.tasks(this);
@@ -557,6 +566,18 @@ public final class MainActivity extends Activity {
                 build();
             }), 10);
         }
+        protocol();
+    }
+
+    private void protocol() {
+        heading("Protokoll");
+        note("Für die Fehlersuche: wann die App lief und warum Android sie beendet hat. "
+                + "Mit Sync landet es auch auf dem Laptop.");
+        String log = Diag.tail(this, 25);
+        TextView t = Ui.text(this, log.isEmpty() ? "Noch leer." : log, 13, false);
+        t.setTypeface(android.graphics.Typeface.MONOSPACE);
+        t.setTextIsSelectable(true);
+        add(t, 8);
     }
 
     private void field(LinearLayout row, String label, String value, Predicate<String> onChange) {
