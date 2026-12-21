@@ -144,7 +144,8 @@ def other_app():
 
 
 def window():
-    return "PomodoroWindow" in sh("dumpsys window windows")
+    # nur echte Fenstereinträge; Android 12 nennt entfernte Fenster noch eine Weile anderswo
+    return re.search(r"Window #\d+ Window\{\w+ u\d+ PomodoroWindow\}", sh("dumpsys window windows")) is not None
 
 
 def phase():
