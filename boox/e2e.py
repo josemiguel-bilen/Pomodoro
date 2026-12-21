@@ -107,7 +107,19 @@ def find(text, pkg=PKG):
     return next((n for n in nodes() if text in (n[0], n[1]) and n[4] == pkg), None)
 
 
+def clear_dialogs():
+    """Hängende Google-Dienste im Emulator öffnen ab und zu einen ANR-Dialog über allem."""
+    if "Not Responding" not in sh("dumpsys window windows"):
+        return
+    n = next((n for n in nodes() if n[0] in ("Wait", "Close app")), None)
+    if n:
+        print("ANR-Dialog geschlossen", flush=True)
+        sh(f"input tap {n[2]} {n[3]}")
+        time.sleep(1)
+
+
 def tap(text):
+    clear_dialogs()
     n = wait(lambda: find(text), 12)
     if not n:
         check(f"Element '{text}' gefunden", False, [x[0] for x in nodes() if x[0]][:40])
@@ -231,13 +243,14 @@ launch()
 tap("Start")
 other_app()
 check("Fenster während des Pomodoros", wait(window))
-config(drop_window="1")
-check("Vom System entferntes Fenster kommt zurück", wait(window, 10), diag()[-600:])
-check("Protokoll: Fenster entfernt", "Fenster vom System entfernt" in diag())
 config(stop_service="1")
 check("Fenster nach beendetem Dienst kurz weg", wait(lambda: not window(), 5))
 check("Wächter holt beendeten Dienst zurück", wait(window, 100), diag()[-600:])
 check("Protokoll: Wächter", "Wächter: Dienst fehlte" in diag())
+config(drop_window="1")
+wait(lambda: not window(), 3)
+check("Vom System entferntes Fenster kommt zurück", wait(window, 10), diag()[-600:])
+check("Protokoll: Fenster entfernt", "Fenster vom System entfernt" in diag())
 pid = sh(f"pidof {PKG}").strip()
 sh(f"kill -9 {pid}")
 check("Fenster nach beendetem Prozess wieder da", wait(lambda: sh(f"pidof {PKG}").strip() not in ("", pid)
