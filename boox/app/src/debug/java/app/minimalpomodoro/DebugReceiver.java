@@ -19,6 +19,7 @@ public final class DebugReceiver extends BroadcastReceiver {
         if (i.hasExtra("token")) e.putString("token", i.getStringExtra("token"));
         e.commit();
         if (i.hasExtra("api")) Sync.api = i.getStringExtra("api");
+        if (i.hasExtra("act")) Engine.act(c, i.getStringExtra("act"));
         if (i.hasExtra("sync")) Sync.start(c);
         // so tun, als hätte das System Fenster oder Dienst beseitigt
         if (i.hasExtra("drop_window") && TimerService.currentWindow() != null)

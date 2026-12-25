@@ -261,7 +261,18 @@ check("Pomodoro läuft weiter", phase() == "focus" and prefs().get("running") ==
 
 # --- „Stopp erzwingen“ durch einen Systemdienst, wie es das Boox-Protokoll zeigt
 def alarms():
-    return sh("dumpsys alarm").count(f"{PKG}/.AlarmReceiver")
+    """Nur wirklich gestellte Endwecker; dumpsys führt auch gelöschte in der Statistik."""
+    return len(re.findall(r"#\d+: Alarm\{[^}\n]*" + re.escape(PKG) + r"\}\s+tag=\S*\.AlarmReceiver",
+                          sh("dumpsys alarm")))
+
+
+def force_stop():
+    """Stoppt wie das Boox und wartet, bis ein neuer Prozess wieder ein Fenster zeigt."""
+    old, t0 = sh(f"pidof {PKG}").strip(), time.time()
+    sh(f"am force-stop {PKG}")
+    ok = wait(lambda: sh(f"pidof {PKG}").strip() not in ("", old) and window(), 45)
+    print(f"        nach {time.time() - t0:.1f} s", flush=True)
+    return ok
 
 
 check("Endwecker gestellt", alarms() > 0)
@@ -276,19 +287,27 @@ tap("Schutz einschalten")
 time.sleep(2)
 shot("06c-benachrichtigungszugriff")
 sh(f"cmd notification allow_listener {PKG}/{PKG}.KeepAlive")
+print("\n".join(x for x in sh("dumpsys notification").splitlines() if "KeepAlive" in x or "NotificationListenerFilter" in x)[:1500], flush=True)
 launch()
 check("Hinweis verschwindet mit dem Schutz", wait(lambda: not find("Schutz einschalten")))
 for n in (1, 2, 3):   # das Boox stoppt die App alle paar Minuten, es muss jedes Mal klappen
     other_app()
     check(f"Fenster vor Stopp {n}", wait(window))
-    sh(f"am force-stop {PKG}")
-    gone, t0 = wait(lambda: not window(), 5), time.time()
-    check(f"Fenster nach Stopp {n} von selbst zurück", gone and wait(window, 45), diag()[-600:])
-    print(f"        nach {time.time() - t0:.0f} s", flush=True)
+    check(f"Fenster nach Stopp {n} von selbst zurück", force_stop(), diag()[-600:])
     check(f"Endwecker nach Stopp {n} neu gestellt", wait(lambda: alarms() > 0, 5))
 check("Pomodoro läuft nach den Stopps weiter", phase() == "focus" and prefs().get("running") == "true", prefs())
 print(diag()[-3500:], flush=True)
 config(reset="1")   # ohne Eintrag beenden, damit die Zählung unten stimmt
+def chimes():
+    return adb("logcat", "-d", "-s", "Pomodoro").count("chime played")
+
+
+before = chimes()
+config(short=0.5, act="short")   # eine Pause zählt nicht in die Statistik
+check("Pause läuft", wait(lambda: phase() == "break"))
+check("Fenster nach Stopp in der Pause zurück", force_stop(), diag()[-600:])
+check("Signal kommt trotz Stopp", wait(lambda: chimes() == before + 1, 45), prefs())
+check("Pause ist zu Ende", phase() == "idle")
 
 # --- Sync mit dem echten Laptop-Code
 srv = fake_github.FakeGitHub(8765, "0.0.0.0")

@@ -10,8 +10,8 @@ import android.service.notification.NotificationListenerService;
  * gelöscht sind; aus eigener Kraft kommt eine App danach nicht wieder. Dienste mit
  * Benachrichtigungszugriff verbindet Android dagegen nach etwa 10 Sekunden selbst neu.
  *
- * Nur dafür ist dieser Dienst da: Er wertet keine Benachrichtigung aus, und ab Android 12
- * bekommt er laut Manifest auch keine zugestellt.
+ * Nur dafür ist dieser Dienst da: Er wertet keine Benachrichtigung aus und bittet Android im
+ * Manifest, ihm gar keine zuzustellen.
  */
 public final class KeepAlive extends NotificationListenerService {
     static ComponentName name(Context c) {
