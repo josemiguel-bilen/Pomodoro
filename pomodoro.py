@@ -29,7 +29,7 @@ from pathlib import Path
 import pomodoro_sync as sync
 
 APP_NAME = "Pomodoro"
-VERSION = "2.1"
+VERSION = "2.2"
 IS_WINDOWS = sys.platform.startswith("win")
 SCRIPT_PATH = Path(__file__).resolve()
 
@@ -294,6 +294,14 @@ def read_current() -> dict | None:
         return None
 
 
+def set_aside_current() -> None:
+    """Unlesbaren Zwischenstand aufheben, aber nicht noch einmal laden."""
+    try:
+        CURRENT_PATH.replace(CURRENT_PATH.with_name("current.defekt.json"))
+    except OSError as exc:
+        log_event(f"Zwischenstand nicht verschoben: {exc}")
+
+
 def read_session_lines() -> list[str]:
     try:
         return SESSIONS_PATH.read_text(encoding="utf-8").splitlines()
@@ -356,6 +364,46 @@ def rewrite_sessions(edit) -> bool:
     except OSError as exc:
         log_event(f"Einträge konnten nicht geändert werden: {exc}")
         return False
+
+
+def _pomodoro_key(line: str) -> tuple | None:
+    """Ein Pomodoro ist durch Startsekunde und Aufgabe eindeutig; manuelle Einträge nicht."""
+    try:
+        s = json.loads(line)
+        return None if s.get("manual") else (s["start"], s.get("task"))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
+def already_logged(start: datetime, task: str) -> bool:
+    key = (start.isoformat(timespec="seconds"), task)
+    return any(_pomodoro_key(line) == key for line in read_session_lines())
+
+
+def drop_duplicate_recoveries() -> int:
+    """v2.1 speicherte bei jedem Fehlstart denselben unterbrochenen Pomodoro noch einmal.
+
+    Der erste Eintrag bleibt; die alte Datei wird vorher gesichert.
+    """
+    try:
+        lines = read_session_lines()
+        seen, keep = set(), []
+        for line in lines:
+            key = _pomodoro_key(line)
+            if key is not None and key in seen and json.loads(line).get("recovered"):
+                continue
+            seen.add(key)
+            keep.append(line)
+        extra = len(lines) - len(keep)
+        if extra:
+            backup = SESSIONS_PATH.with_name(f"sessions.sicherung-{datetime.now():%Y%m%d-%H%M%S}.jsonl")
+            backup.write_bytes(SESSIONS_PATH.read_bytes())
+            if rewrite_sessions(lambda _: keep):
+                log_event(f"{extra} doppelte Einträge entfernt (vorher gesichert: {backup.name})")
+        return extra
+    except (OSError, ValueError) as exc:
+        log_event(f"Doppelte Einträge nicht geprüft: {exc}")
+        return 0
 
 
 def parse_day(text: str, today: date) -> date:
@@ -824,18 +872,25 @@ class PomodoroApp(tk.Tk):
         self._dragging = False
         self._last_cp = 0.0
 
+        self._sync_thread: threading.Thread | None = None
+        self._sync_after = None
+        self._sync_result: dict | None = None
+
+        drop_duplicate_recoveries()
         self._today = date.today()
         self._today_min = self._load_today()
 
         self.dpi = max(1.0, self.winfo_fpixels("1i") / 96.0)
         self._setup_fonts()
         self._setup_window()
-        self._recover()
+        try:
+            self._recover()
+        except Exception:   # ein kaputter Zwischenstand darf den Start nie verhindern
+            log_event("Wiederherstellen fehlgeschlagen: " + traceback.format_exc())
+            set_aside_current()
+            self.phase, self.running = "idle", False
         self.render()
         self.after(1500, self.start_watchdog)
-        self._sync_thread: threading.Thread | None = None
-        self._sync_after = None
-        self._sync_result: dict | None = None
         self.request_sync(4000)
 
     def destroy(self) -> None:
@@ -1156,7 +1211,7 @@ class PomodoroApp(tk.Tk):
 
     def _log_focus(self, done: bool, start: datetime | None = None,
                    minutes: float | None = None, task: str | None = None,
-                   recovered: bool = False) -> None:
+                   recovered: bool = False, end: datetime | None = None) -> None:
         """Pomodoro in die Statistik schreiben und Zwischenstand löschen."""
         if minutes is None:
             minutes = (self.duration - self.current_remaining()) / 60.0
@@ -1165,7 +1220,7 @@ class PomodoroApp(tk.Tk):
         if minutes >= 1 or done:
             entry = {
                 "start": start.isoformat(timespec="seconds"),
-                "end": datetime.now().isoformat(timespec="seconds"),
+                "end": (end or datetime.now()).isoformat(timespec="seconds"),
                 "min": round(minutes, 2), "task": task, "done": done,
             }
             if recovered:
@@ -1218,6 +1273,10 @@ class PomodoroApp(tk.Tk):
             write_current(None)
             return
 
+        if phase == "focus" and already_logged(start, task):
+            write_current(None)   # nur das Löschen des Zwischenstands fehlte noch
+            return
+
         now = clock()
         # Uhr startet nach einem Neustart bei 0; nach > 4 h gilt der Stand als veraltet
         rebooted = now < saved_clock or time.time() - float(st.get("wall", 0)) > 4 * 3600
@@ -1233,6 +1292,7 @@ class PomodoroApp(tk.Tk):
             # Rechner war aus: nur bis zum letzten gesicherten Stand zählen
             if phase == "focus":
                 self._log_focus(done=False, start=start, task=task, recovered=True,
+                                end=datetime.fromtimestamp(float(st.get("wall") or time.time())),
                                 minutes=(duration - remaining) / 60.0)
                 log_event(f"Wiederhergestellt nach Neustart: {(duration - remaining) / 60:.1f} min")
             write_current(None)

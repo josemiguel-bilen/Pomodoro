@@ -318,6 +318,55 @@ class TestApp(TempData):
         s = p.load_sessions()[0]
         self.assertEqual((s["min"], s["task"], s.get("recovered")), (10, "work", True))
 
+    def reboot_state(self):
+        p.write_current({"phase": "focus", "task": "work",
+                         "start": (datetime.now() - timedelta(hours=1)).isoformat(timespec="seconds"),
+                         "duration": 1500, "running": False, "remaining": 900,
+                         "clock": p.clock() + 10_000, "wall": time.time() - 1800})
+
+    def test_recover_after_reboot_with_sync(self):
+        """v2.1 startete mit verbundenem Sync nach einem Neustart nicht mehr."""
+        sync.store_token(p.DATA_DIR, fake_github.TOKEN)
+        self.addCleanup(setattr, sync, "API", sync.API)
+        sync.API = "http://127.0.0.1:9"
+        self.reboot_state()
+        app = self.make_app()
+        self.assertEqual(app.phase, "idle")
+        s, = p.load_sessions()
+        self.assertEqual(s["min"], 10)
+        self.assertLess(datetime.fromisoformat(s["end"]), datetime.now() - timedelta(minutes=29))
+        self.assertIsNone(p.read_current())
+
+    def test_duplicates_from_failed_starts_are_removed(self):
+        self.reboot_state()
+        st = p.read_current()
+        base = {"start": st["start"], "min": 10.0, "task": "work", "done": False, "recovered": True}
+        other = {"start": "2026-12-01T10:00:00", "min": 60.0, "task": "work", "done": True}
+        manual = {"start": "2026-12-01T12:00:00", "min": 30.0, "task": "work", "done": True, "manual": True}
+        for e in [other, manual, manual] + [base] * 5:
+            p.append_session(dict(e))
+        before = p.SESSIONS_PATH.read_bytes()
+        app = self.make_app()   # Zwischenstand liegt noch da: kein sechster Eintrag
+        self.assertEqual(sorted(s["min"] for s in p.load_sessions()), [10, 30, 30, 60])
+        self.assertIsNone(p.read_current())
+        backup, = p.DATA_DIR.glob("sessions.sicherung-*.jsonl")
+        self.assertEqual(backup.read_bytes(), before)
+        self.assertEqual(p.drop_duplicate_recoveries(), 0)
+        self.assertEqual(app.phase, "idle")
+
+    def test_broken_recovery_does_not_block_start(self):
+        self.reboot_state()
+        old = p.PomodoroApp._log_focus
+        self.addCleanup(setattr, p.PomodoroApp, "_log_focus", old)
+
+        def boom(*a, **k):
+            raise RuntimeError("kaputt")
+        p.PomodoroApp._log_focus = boom
+        app = self.make_app()
+        self.assertEqual(app.phase, "idle")
+        self.assertTrue((p.DATA_DIR / "current.defekt.json").exists())
+        self.assertIsNone(p.read_current())
+
     def test_recover_after_standby_is_paused(self):
         p.write_current({"phase": "focus", "task": "study", "start": datetime.now().isoformat(),
                          "duration": 3600, "running": True, "remaining": 1800,
