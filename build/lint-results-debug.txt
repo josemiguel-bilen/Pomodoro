@@ -1,0 +1,190 @@
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/debug/java/app/minimalpomodoro/DebugReceiver.java:20: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        e.commit();
+          ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/debug/java/app/minimalpomodoro/DebugReceiver.java:28: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            Store.prefs(c).edit().putString("phase", "idle").putBoolean("running", false).commit();
+                                                                                          ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/Diag.java:71: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                    Store.prefs(c).edit().putBoolean("force_stopped", true).commit();
+                                                                            ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/Engine.java:123: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        e.commit();
+          ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/Engine.java:153: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                .putInt("focus_count", p.getInt("focus_count", 0) + (focus ? 1 : 0)).commit();
+                                                                                     ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/MainActivity.java:85: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        Store.prefs(this).edit().putBoolean("hidden", false).commit();
+                                                             ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/MainActivity.java:264: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                Store.prefs(this).edit().putString("task", id).commit();
+                                                               ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/MainActivity.java:483: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                    p.edit().putFloat(f[0], v).commit();
+                                               ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/MainActivity.java:493: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                p.edit().putInt("long_every", v).commit();
+                                                 ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/MainActivity.java:543: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                p.edit().remove("token").remove("sync_error").commit();
+                                                              ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/MainActivity.java:562: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                p.edit().putString("token", token).remove("sync_error").remove("sync_last").commit();
+                                                                                            ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/Store.java:181: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                .putString("tasks_updated", Double.toString(updated)).commit();
+                                                                      ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/Sync.java:91: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            ed.commit();
+               ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/Sync.java:102: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            p.edit().putString("sync_file", own).commit();
+                                                 ~~~~~~~~
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/TimerService.java:259: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            Store.prefs(this).edit().putBoolean("hidden", true).commit();
+                                                                ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+/home/runner/work/Pomodoro/Pomodoro/boox/app/build.gradle:9: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 33
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/MainActivity.java:515: Warning: Use of REQUEST_IGNORE_BATTERY_OPTIMIZATIONS violates the Play Store Content Policy regarding acceptable use cases, as described in https://developer.android.com/training/monitoring-device-state/doze-standby.html [BatteryLife]
+                    new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "BatteryLife":
+   This issue flags code that either
+   * negatively affects battery life, or
+   * uses APIs that have recently changed behavior to prevent background tasks
+   from consuming memory and battery excessively.
+
+   Generally, you should be using WorkManager instead.
+
+   For more details on how to update your code, please see
+   https://developer.android.com/topic/performance/background-optimization
+
+
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/BootReceiver.java:10: Warning: This broadcast receiver declares an intent-filter for a protected broadcast action string, which can only be sent by the system, not third-party applications. However, the receiver's onReceive method does not appear to call getAction to ensure that the received Intent's action string matches the expected value, potentially making it possible for another actor to send a spoofed intent with no action string or a different action string and cause undesired behavior. [UnsafeProtectedBroadcastReceiver]
+    public void onReceive(Context c, Intent i) {
+                ~~~~~~~~~
+
+   Explanation for issues of type "UnsafeProtectedBroadcastReceiver":
+   `BroadcastReceiver`s that declare an intent-filter for a
+   protected-broadcast action string must check that the received intent's
+   action string matches the expected value, otherwise it is possible for
+   malicious actors to spoof intents.
+
+   https://goo.gle/UnsafeProtectedBroadcastReceiver
+
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/debug/AndroidManifest.xml:5: Warning: Exported receiver does not require permission [ExportedReceiver]
+        <receiver android:name=".DebugReceiver" android:exported="true" />
+         ~~~~~~~~
+
+   Explanation for issues of type "ExportedReceiver":
+   Exported receivers (receivers which either set exported=true or contain an
+   intent-filter and do not specify exported=false) should define a permission
+   that an entity must have in order to launch the receiver or bind to it.
+   Without this, any application can use this receiver.
+
+   https://goo.gle/ExportedReceiver
+
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/AndroidManifest.xml:15: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+        android:allowBackup="false"
+                             ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 28. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/TimerService.java:35: Warning: Do not place Android context classes in static fields (static reference to TimerService which has field window pointing to LinearLayout); this is a memory leak [StaticFieldLeak]
+    private static TimerService instance;
+            ~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/BarView.java:15: Warning: Custom view BarView is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+final class BarView extends View {
+            ~~~~~~~
+
+   Explanation for issues of type "ViewConstructor":
+   Some layout tools (such as the Android layout editor) need to find a
+   constructor with one of the following signatures:
+   * View(Context context)
+   * View(Context context, AttributeSet attrs)
+   * View(Context context, AttributeSet attrs, int defStyle)
+
+   If your custom view needs to perform initialization which does not apply
+   when used in a layout editor, you can surround the given code with a check
+   to see if View#isInEditMode() is false, since that method will return false
+   at runtime but true within a user interface editor.
+
+/home/runner/work/Pomodoro/Pomodoro/boox/app/src/main/java/app/minimalpomodoro/TimerService.java:234: Warning: Custom view `TextView` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+        t.setOnTouchListener(new Drag());
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+0 errors, 24 warnings

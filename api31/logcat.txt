@@ -1,0 +1,579 @@
+12-25 12:22:12.125   535   857 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.minimalpomodoro/.MainActivity} from uid 2000
+12-25 12:22:12.132   754   821 D StartingSurfaceDrawer: addSplashScreen app.minimalpomodoro theme=7f040000 task=13 suggestType=3
+12-25 12:22:12.152   535   579 I ActivityManager: Start proc 2038:app.minimalpomodoro/u0a105 for pre-top-activity {app.minimalpomodoro/app.minimalpomodoro.MainActivity}
+12-25 12:22:12.421  2038  2038 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:22:12.435  2038  2038 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase idle)
+12-25 12:22:12.806   938   938 D ImsResolver: maybeAddedImsService, packageName: app.minimalpomodoro
+12-25 12:22:13.124   535   567 I ActivityTaskManager: Displayed app.minimalpomodoro/.MainActivity: +981ms
+12-25 12:22:13.209   535  1067 W InputManager-JNI: Input channel object 'cf50aff Splash Screen app.minimalpomodoro (client)' was disposed without first being removed with the input manager!
+12-25 12:22:13.459   535  1398 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.minimalpomodoro flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-25 12:22:13.460   535   578 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.minimalpomodoro flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-25 12:22:14.663  2268  2268 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 12:22:14.682  2268  2268 I AndroidRuntime: Using default boot image
+12-25 12:22:14.682  2268  2268 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:22:14.860  2268  2268 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:22:15.916  2268  2268 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b418; boundsInParent: Rect(0, 0 - 0, 51); boundsInScreen: Rect(930, 1352 - 930, 1403); packageName: app.minimalpomodoro; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:22:15.919  2268  2268 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c6dd; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:22:15.969  2268  2268 D AndroidRuntime: Shutting down VM
+12-25 12:22:18.285  2038  2038 I Pomodoro: Dienst gestartet
+12-25 12:22:18.941   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:22:18.941   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:22:28.580   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:28.580   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:28.581   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:39.177   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:39.177   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:39.180   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:41.205  2038  2496 I Pomodoro: chime played, head=39690
+12-25 12:22:42.690   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:42.690   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:42.692   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:43.956   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:43.956   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:43.958   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:44.847   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:44.847   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:44.849   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:47.260   535  1000 W InputManager-JNI: Input channel object '9ed5d63 PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:22:47.263  2038  2038 I Pomodoro: Dienst beendet
+12-25 12:22:47.270   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:48.098   535  2504 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.minimalpomodoro/.MainActivity} from uid 2000
+12-25 12:22:49.439  2666  2666 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 12:22:49.441  2666  2666 I AndroidRuntime: Using default boot image
+12-25 12:22:49.442  2666  2666 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:22:49.495  2666  2666 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:22:50.518  2666  2666 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1a81c; boundsInParent: Rect(0, 0 - 0, 51); boundsInScreen: Rect(930, 1286 - 930, 1337); packageName: app.minimalpomodoro; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:22:50.520  2666  2666 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c6e0; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:22:50.523  2666  2666 D AndroidRuntime: Shutting down VM
+12-25 12:22:51.370  2038  2038 I Pomodoro: Dienst gestartet
+12-25 12:22:51.577   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:51.577   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:51.577   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:51.578   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:51.578   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:51.578   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:53.115   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:53.124   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:53.139   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:53.253   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:22:53.253   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:22:54.614   535  1067 I ActivityManager: Process app.minimalpomodoro (pid 2038) has died: fg +50 FGS 
+12-25 12:22:54.615   535   681 I WindowManager: WIN DEATH: Window{39d65af u0 app.minimalpomodoro/app.minimalpomodoro.MainActivity}
+12-25 12:22:54.615   535   681 W InputManager-JNI: Input channel object '39d65af app.minimalpomodoro/app.minimalpomodoro.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 12:22:54.616   535  1067 W ActivityManager: Scheduling restart of crashed service app.minimalpomodoro/.TimerService in 1000ms for start-requested
+12-25 12:22:54.617   535  1624 I WindowManager: WIN DEATH: Window{533e9ab u0 PomodoroWindow}
+12-25 12:22:54.617   535  1624 W InputManager-JNI: Input channel object '533e9ab PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:22:54.627   535   577 W UsageStatsService: Unexpected activity event reported! (app.minimalpomodoro/app.minimalpomodoro.MainActivity event : 23 instanceId : 256335038)
+12-25 12:22:54.630   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:55.623   535   579 I ActivityManager: Start proc 2743:app.minimalpomodoro/u0a105 for service {app.minimalpomodoro/app.minimalpomodoro.TimerService}
+12-25 12:22:55.657  2743  2743 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:22:55.661  2743  2743 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+12-25 12:22:55.664  2743  2743 I Pomodoro: Vorher beendet um 25.12. 12:22:54: vom System beendet (Signal) (Wichtigkeit 125)
+12-25 12:22:55.667  2743  2743 I Pomodoro: Dienst gestartet
+12-25 12:22:55.851   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:55.851   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:55.852   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:55.898   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:55.898   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:55.901   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:55.901   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:22:55.901   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:55.902   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:22:56.202   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:22:56.202   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:23:27.750   535  1067 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.minimalpomodoro/.MainActivity} from uid 0
+12-25 12:23:27.773   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:27.774   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:27.800   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:23:27.864   754   821 D StartingSurfaceDrawer: addSplashScreen app.minimalpomodoro theme=7f040000 task=13 suggestType=3
+12-25 12:23:28.089   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:28.089   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:28.094   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:23:28.207   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:28.208   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:28.210   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:23:28.298   535   567 I ActivityTaskManager: Displayed app.minimalpomodoro/.MainActivity: +547ms
+12-25 12:23:28.307   535  1067 W InputManager-JNI: Input channel object '96b74b3 PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:23:28.535   535  1624 W InputManager-JNI: Input channel object 'bd6ae7c Splash Screen app.minimalpomodoro (client)' was disposed without first being removed with the input manager!
+12-25 12:23:29.413  2995  2995 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:23:29.416  2995  2995 I AndroidRuntime: Using default boot image
+12-25 12:23:29.416  2995  2995 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:23:29.472  2995  2995 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:23:29.583  2743  2918 I Pomodoro: chime played, head=39690
+12-25 12:23:30.494  2995  2995 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@caab; boundsInParent: Rect(0, 0 - 0, 51); boundsInScreen: Rect(930, 1286 - 930, 1337); packageName: app.minimalpomodoro; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:23:30.495  2995  2995 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e131; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:23:30.499  2995  2995 D AndroidRuntime: Shutting down VM
+12-25 12:23:31.541   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:31.542   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:31.543   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:23:32.157   535   578 I ActivityManager: Force stopping app.minimalpomodoro appid=10105 user=-1: installPackageLI
+12-25 12:23:32.158   535   578 I ActivityManager: Killing 2743:app.minimalpomodoro/u0a105 (adj 0): stop app.minimalpomodoro due to installPackageLI
+12-25 12:23:32.159   535   600 I PackageManager: Update package app.minimalpomodoro code path from /data/app/~~QeJPiSPEv7jpbjFZJmoCZg==/app.minimalpomodoro-M5cdARSEaCeCmRiwG3GunQ== to /data/app/~~PGOOL-wY1Ut36cpWsw_n3A==/app.minimalpomodoro-Cpaqb2LU2iDUaJrGVPWRDw==; Retain data and using new
+12-25 12:23:32.166   535  2504 I WindowManager: WIN DEATH: Window{8e8774d u0 app.minimalpomodoro/app.minimalpomodoro.MainActivity}
+12-25 12:23:32.166   535  2504 W InputManager-JNI: Input channel object '8e8774d app.minimalpomodoro/app.minimalpomodoro.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 12:23:32.172   535   578 W ActivityTaskManager: Force removing ActivityRecord{b14c89c u0 app.minimalpomodoro/.MainActivity t13 f}}: app died, no saved state
+12-25 12:23:32.178   535  1000 V ActivityManager: Got obituary of 2743:app.minimalpomodoro
+12-25 12:23:32.191   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:23:32.191   535   600 I ActivityManager: Force stopping app.minimalpomodoro appid=10105 user=0: pkg removed
+12-25 12:23:32.203  1301  1301 I MediaProvider: Invalidating LocalCallingIdentity cache for package app.minimalpomodoro. Reason: package android.intent.action.PACKAGE_REMOVED
+12-25 12:23:32.249   535   578 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:app.minimalpomodoro flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-25 12:23:32.278  1301  1301 I MediaProvider: Invalidating LocalCallingIdentity cache for package app.minimalpomodoro. Reason: package android.intent.action.PACKAGE_ADDED
+12-25 12:23:32.307   535   567 D CompanionDeviceManagerService: onPackageModified(packageName = app.minimalpomodoro)
+12-25 12:23:32.308   535   578 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.minimalpomodoro flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-25 12:23:32.308   535   578 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.minimalpomodoro flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-25 12:23:32.331   742   742 D MediaPlayerList: Name of package changed: app.minimalpomodoro
+12-25 12:23:32.331   535   535 I Telecom : CarModeTracker: Package app.minimalpomodoro is not tracked.: SSH.oR@ALU
+12-25 12:23:32.364   938   938 D ImsResolver: maybeAddedImsService, packageName: app.minimalpomodoro
+12-25 12:23:32.382   535   579 I ActivityManager: Start proc 3049:app.minimalpomodoro/u0a105 for broadcast {app.minimalpomodoro/app.minimalpomodoro.BootReceiver}
+12-25 12:23:32.460  3049  3049 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:23:32.466  3049  3049 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+12-25 12:23:32.468  3049  3049 I Pomodoro: Vorher beendet um 25.12. 12:23:32: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 100, stop app.minimalpomodoro due to installPackageLI)
+12-25 12:23:32.477   535   826 I ActivityManager: Background started FGS: Allowed [callingPackage: app.minimalpomodoro; callingUid: 10105; uidState: RCVR; intent: Intent { cmp=app.minimalpomodoro/.TimerService }; code:SYSTEM_ALERT_WINDOW_PERMISSION; tempAllowListReason:<broadcast:1000:android.intent.action.MY_PACKAGE_REPLACED,reason:,reasonCode:PACKAGE_REPLACED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+12-25 12:23:32.490  3049  3049 I Pomodoro: Dienst gestartet
+12-25 12:23:32.504   535  1501 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.minimalpomodoro/.TimerService
+12-25 12:23:32.713   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:32.713   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:32.713   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:23:32.715   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:32.715   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:32.715   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:23:32.761   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:32.761   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:23:32.841   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:23:33.087   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:23:33.087   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:24:19.530   535   826 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.minimalpomodoro/.MainActivity} from uid 0
+12-25 12:24:19.537   754   821 D StartingSurfaceDrawer: addSplashScreen app.minimalpomodoro theme=7f040000 task=15 suggestType=1
+12-25 12:24:19.570   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:24:19.571   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:24:19.608   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:24:19.891   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:24:19.891   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:24:19.894   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:24:20.102   535   567 I ActivityTaskManager: Displayed app.minimalpomodoro/.MainActivity: +570ms
+12-25 12:24:20.105   535  2720 W InputManager-JNI: Input channel object '3fc7c8d PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:24:20.178   535   826 W InputManager-JNI: Input channel object 'a47fe4d Splash Screen app.minimalpomodoro (client)' was disposed without first being removed with the input manager!
+12-25 12:24:21.195  3335  3335 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:24:21.197  3335  3335 I AndroidRuntime: Using default boot image
+12-25 12:24:21.197  3335  3335 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:24:21.250  3335  3335 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:24:21.557  3049  3301 I Pomodoro: chime played, head=39690
+12-25 12:24:22.274  3335  3335 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cab1; boundsInParent: Rect(0, 0 - 0, 51); boundsInScreen: Rect(930, 1286 - 930, 1337); packageName: app.minimalpomodoro; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:24:22.276  3335  3335 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e137; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:24:22.286  3335  3335 D AndroidRuntime: Shutting down VM
+12-25 12:24:23.336   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:24:23.336   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:24:23.338   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:24:24.416   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:24:24.416   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:24:24.419   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:24:24.625   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:24:24.625   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:24:25.710  3049  3049 I Pomodoro: Dienst beendet (Phase focus)
+12-25 12:24:25.711   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:24:25.713   535  3028 W InputManager-JNI: Input channel object '84aa82 PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:25:39.333  3049  3049 I Pomodoro: Wächter: Dienst fehlte, wird neu gestartet
+12-25 12:25:39.334   535   826 I ActivityManager: Background started FGS: Allowed [callingPackage: app.minimalpomodoro; callingUid: 10105; uidState: RCVR; intent: Intent { cmp=app.minimalpomodoro/.TimerService }; code:ACTIVITY_STARTER; tempAllowListReason:<broadcast:u0a105:app.minimalpomodoro/.WatchdogReceiver,reason:,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10105>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+12-25 12:25:39.336  3049  3049 I Pomodoro: Dienst gestartet
+12-25 12:25:39.586   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:25:39.587   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:25:39.654  3049  3049 I Pomodoro: Fenster vom System entfernt, wird neu gezeigt
+12-25 12:25:39.655   535  3028 W InputManager-JNI: Input channel object '13e1ff7 PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:25:41.382   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:25:41.383   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:25:41.440   535   826 I ActivityManager: Process app.minimalpomodoro (pid 3049) has died: prcp FGS 
+12-25 12:25:41.440   535  1624 I WindowManager: WIN DEATH: Window{9df918 u0 PomodoroWindow}
+12-25 12:25:41.441   535  1624 W InputManager-JNI: Input channel object '9df918 PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:25:41.446   535   826 W ActivityManager: Scheduling restart of crashed service app.minimalpomodoro/.TimerService in 1000ms for start-requested
+12-25 12:25:41.447   535  2720 I WindowManager: WIN DEATH: Window{8233249 u0 app.minimalpomodoro/app.minimalpomodoro.MainActivity}
+12-25 12:25:41.447   535  2720 W InputManager-JNI: Input channel object '8233249 app.minimalpomodoro/app.minimalpomodoro.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 12:25:41.453   535   577 W UsageStatsService: Unexpected activity event reported! (app.minimalpomodoro/app.minimalpomodoro.MainActivity event : 23 instanceId : 102281898)
+12-25 12:25:42.452   535   579 I ActivityManager: Start proc 3963:app.minimalpomodoro/u0a105 for service {app.minimalpomodoro/app.minimalpomodoro.TimerService}
+12-25 12:25:42.480  3963  3963 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:25:42.484  3963  3963 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+12-25 12:25:42.486  3963  3963 I Pomodoro: Vorher beendet um 25.12. 12:25:41: vom System beendet (Signal) (Wichtigkeit 125)
+12-25 12:25:42.488  3963  3963 I Pomodoro: Dienst gestartet
+12-25 12:25:42.961   535   681 I ActivityManager: Force stopping app.minimalpomodoro appid=10105 user=0: from pid 4006
+12-25 12:25:42.961   535   681 I WindowManager:   Force removing ActivityRecord{30ba238 u0 app.minimalpomodoro/.MainActivity t15}
+12-25 12:25:42.968   535   681 I ActivityManager: Killing 3963:app.minimalpomodoro/u0a105 (adj 200): stop app.minimalpomodoro due to from pid 4006
+12-25 12:25:42.978   535   681 V ActivityManager: Got obituary of 3963:app.minimalpomodoro
+12-25 12:25:42.979   535  3032 I WindowManager: WIN DEATH: Window{58be378 u0 PomodoroWindow}
+12-25 12:25:42.979   535  3032 W InputManager-JNI: Input channel object '58be378 PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:25:43.039   535   535 I NotificationService: Cannot find enqueued record for key: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:25:58.074   535  4010 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.minimalpomodoro/.MainActivity} from uid 0
+12-25 12:25:58.076   754   821 D StartingSurfaceDrawer: addSplashScreen app.minimalpomodoro theme=7f040000 task=16 suggestType=1
+12-25 12:25:58.095   535   579 I ActivityManager: Start proc 4030:app.minimalpomodoro/u0a105 for pre-top-activity {app.minimalpomodoro/app.minimalpomodoro.MainActivity}
+12-25 12:25:58.298  4030  4030 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:25:58.308  4030  4030 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+12-25 12:25:58.312  4030  4030 I Pomodoro: Vorher beendet um 25.12. 12:25:42: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, stop app.minimalpomodoro due to from pid 4006)
+12-25 12:25:58.419  4030  4030 I Pomodoro: Dienst gestartet
+12-25 12:25:58.630   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:25:58.630   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:25:58.631   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:25:58.631   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:25:58.632   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:25:58.634   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:25:58.684   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:25:58.685   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:25:58.686   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:25:58.878   535   567 I ActivityTaskManager: Displayed app.minimalpomodoro/.MainActivity: +803ms
+12-25 12:25:58.951   535  3032 W InputManager-JNI: Input channel object '81785fe Splash Screen app.minimalpomodoro (client)' was disposed without first being removed with the input manager!
+12-25 12:25:59.957  4061  4061 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:25:59.959  4061  4061 I AndroidRuntime: Using default boot image
+12-25 12:25:59.959  4061  4061 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:26:00.014  4061  4061 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:26:01.046  4061  4061 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@caba; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:26:01.048  4061  4061 D AndroidRuntime: Shutting down VM
+12-25 12:26:02.248  4093  4093 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:26:02.250  4093  4093 I AndroidRuntime: Using default boot image
+12-25 12:26:02.250  4093  4093 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:26:02.304  4093  4093 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:26:03.336  4093  4093 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cac4; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:26:03.339  4093  4093 D AndroidRuntime: Shutting down VM
+12-25 12:26:05.157   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:05.157   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:05.159   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:07.284   535  3032 I ConditionProviders:  Allowing condition provider app.minimalpomodoro/app.minimalpomodoro.KeepAlive (userSet: true)
+12-25 12:26:07.284   535  3032 I NotificationListeners:  Allowing notification listener app.minimalpomodoro/app.minimalpomodoro.KeepAlive (userSet: true)
+12-25 12:26:07.284   535  3032 V NotificationListeners: enabling notification listener for 0: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:07.285   535  3032 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=app.minimalpomodoro/.KeepAlive (has extras) }
+12-25 12:26:07.286   535  3032 W ProcessStats: Tracking association SourceState{12bab5a system/1000 BTopFgs #901} whose proc state 2 is better than process ProcessState{f69918b app.minimalpomodoro/10105 pkg=app.minimalpomodoro} proc state 3 (0 skipped)
+12-25 12:26:07.288   535   535 V NotificationListeners: 0 notification listener service connected: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:07.288  4030  4030 I Pomodoro: Schutz verbunden
+12-25 12:26:07.321   535  3032 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.minimalpomodoro/.MainActivity} from uid 0
+12-25 12:26:07.515   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:07.516   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:07.524   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:07.581   535   980 W InputManager-JNI: Input channel object '8e98ab7 PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:26:07.695   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:07.696   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:07.699   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:07.704   535   535 I NotificationService: Cannot find enqueued record for key: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:08.411  4159  4159 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:26:08.413  4159  4159 I AndroidRuntime: Using default boot image
+12-25 12:26:08.413  4159  4159 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:26:08.469  4159  4159 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:26:09.505  4159  4159 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cacc; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:26:09.510  4159  4159 D AndroidRuntime: Shutting down VM
+12-25 12:26:10.987   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:10.987   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:10.990   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:11.127   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:11.128   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:12.131   535  1624 I ActivityManager: Force stopping app.minimalpomodoro appid=10105 user=0: from pid 4195
+12-25 12:26:12.132   535  1624 I ActivityManager: Killing 4030:app.minimalpomodoro/u0a105 (adj 50): stop app.minimalpomodoro due to from pid 4195
+12-25 12:26:12.137   535  1624 W ActivityTaskManager: Force removing ActivityRecord{8328803 u0 app.minimalpomodoro/.MainActivity t16 f}}: app died, no saved state
+12-25 12:26:12.137   535   577 W UsageStatsService: Unexpected activity event reported! (app.minimalpomodoro/app.minimalpomodoro.MainActivity event : 23 instanceId : 225747645)
+12-25 12:26:12.137   535  1624 W InputManager-JNI: Input channel object '7d85ce5 app.minimalpomodoro/app.minimalpomodoro.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 12:26:12.141   535   535 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:12.141   535   535 W NotificationListeners: 0 notification listener binding died: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:12.142   535  3032 V ActivityManager: Got obituary of 4030:app.minimalpomodoro
+12-25 12:26:12.143   535  3957 D NotificationListeners: Removing active service ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:12.143   535  2504 I WindowManager: WIN DEATH: Window{278ee1d u0 PomodoroWindow}
+12-25 12:26:12.143   535  2504 W InputManager-JNI: Input channel object '278ee1d PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:26:12.146   535   535 V NotificationListeners: enabling notification listener for 0: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:12.146   535   535 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=app.minimalpomodoro/.KeepAlive (has extras) }
+12-25 12:26:12.167   535   579 I ActivityManager: Start proc 4201:app.minimalpomodoro/u0a105 for service {app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:12.172   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:12.211  4201  4201 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:26:12.218  4201  4201 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+12-25 12:26:12.221  4201  4201 I Pomodoro: Vorher beendet um 25.12. 12:26:12: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, stop app.minimalpomodoro due to from pid 4195)
+12-25 12:26:12.223   535   535 V NotificationListeners: 0 notification listener service connected: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:12.224  4201  4201 I Pomodoro: Schutz verbunden
+12-25 12:26:12.227   535  1067 I ActivityManager: Background started FGS: Allowed [callingPackage: app.minimalpomodoro; callingUid: 10105; uidState: BFGS; intent: Intent { cmp=app.minimalpomodoro/.TimerService }; code:PROC_STATE_BFGS; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+12-25 12:26:12.230  4201  4201 I Pomodoro: Dienst gestartet
+12-25 12:26:12.251   535  2504 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.minimalpomodoro/.TimerService
+12-25 12:26:12.459   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:12.459   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:12.461   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:12.461   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:12.461   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:12.461   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:12.534   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:12.538   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:12.540   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:12.743   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:12.743   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:14.282   535  3032 I ActivityManager: Force stopping app.minimalpomodoro appid=10105 user=0: from pid 4246
+12-25 12:26:14.283   535  3032 I ActivityManager: Killing 4201:app.minimalpomodoro/u0a105 (adj 100): stop app.minimalpomodoro due to from pid 4246
+12-25 12:26:14.284   535   535 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:14.284   535   535 W NotificationListeners: 0 notification listener binding died: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:14.285   535   535 V NotificationListeners: enabling notification listener for 0: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:14.288   535   535 E NotificationListeners: notification listener ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive} could not be unbound
+12-25 12:26:14.288   535   535 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=app.minimalpomodoro/.KeepAlive (has extras) }
+12-25 12:26:14.289   535   535 W ActivityManager: ProcessRecord{28f616d 0:app.minimalpomodoro/u0a105} is attached to a previous process 4201
+12-25 12:26:14.293   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:14.303   535  2504 V ActivityManager: Got obituary of 4201:app.minimalpomodoro
+12-25 12:26:14.304   535  3032 I WindowManager: WIN DEATH: Window{6b4369e u0 PomodoroWindow}
+12-25 12:26:14.304   535  3032 W InputManager-JNI: Input channel object '6b4369e PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:26:14.311   535   579 I ActivityManager: Start proc 4252:app.minimalpomodoro/u0a105 for service {app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:14.353  4252  4252 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:26:14.363  4252  4252 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+12-25 12:26:14.365  4252  4252 I Pomodoro: Vorher beendet um 25.12. 12:26:14: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, stop app.minimalpomodoro due to from pid 4246)
+12-25 12:26:14.367   535   535 V NotificationListeners: 0 notification listener service connected: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:14.368  4252  4252 I Pomodoro: Schutz verbunden
+12-25 12:26:14.371   535  4251 I ActivityManager: Background started FGS: Allowed [callingPackage: app.minimalpomodoro; callingUid: 10105; uidState: BFGS; intent: Intent { cmp=app.minimalpomodoro/.TimerService }; code:PROC_STATE_BFGS; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+12-25 12:26:14.374  4252  4252 I Pomodoro: Dienst gestartet
+12-25 12:26:14.387   535  4251 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.minimalpomodoro/.TimerService
+12-25 12:26:14.592   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:14.593   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:14.595   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:14.595   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:14.596   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:14.596   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:14.724   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:14.724   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:14.726   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:14.931   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:14.932   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:16.442   535  1624 I ActivityManager: Force stopping app.minimalpomodoro appid=10105 user=0: from pid 4297
+12-25 12:26:16.443   535  1624 I ActivityManager: Killing 4252:app.minimalpomodoro/u0a105 (adj 100): stop app.minimalpomodoro due to from pid 4297
+12-25 12:26:16.445   535   535 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:16.445   535   535 W NotificationListeners: 0 notification listener binding died: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:16.446   535   535 V NotificationListeners: enabling notification listener for 0: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:16.446   535   535 E NotificationListeners: notification listener ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive} could not be unbound
+12-25 12:26:16.446   535   535 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=app.minimalpomodoro/.KeepAlive (has extras) }
+12-25 12:26:16.448   535   535 W ActivityManager: ProcessRecord{b1a593f 0:app.minimalpomodoro/u0a105} is attached to a previous process 4252
+12-25 12:26:16.451   535  4251 V ActivityManager: Got obituary of 4252:app.minimalpomodoro
+12-25 12:26:16.451   535  3032 I WindowManager: WIN DEATH: Window{add627 u0 PomodoroWindow}
+12-25 12:26:16.451   535  3032 W InputManager-JNI: Input channel object 'add627 PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:26:16.460   535   579 I ActivityManager: Start proc 4302:app.minimalpomodoro/u0a105 for service {app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:16.469   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:16.516  4302  4302 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:26:16.521  4302  4302 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+12-25 12:26:16.527  4302  4302 I Pomodoro: Vorher beendet um 25.12. 12:26:16: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, stop app.minimalpomodoro due to from pid 4297)
+12-25 12:26:16.530   535   535 V NotificationListeners: 0 notification listener service connected: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:16.530  4302  4302 I Pomodoro: Schutz verbunden
+12-25 12:26:16.533   535  3032 I ActivityManager: Background started FGS: Allowed [callingPackage: app.minimalpomodoro; callingUid: 10105; uidState: BFGS; intent: Intent { cmp=app.minimalpomodoro/.TimerService }; code:PROC_STATE_BFGS; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+12-25 12:26:16.538  4302  4302 I Pomodoro: Dienst gestartet
+12-25 12:26:16.551   535  4251 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.minimalpomodoro/.TimerService
+12-25 12:26:16.758   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:16.759   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:16.760   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:16.761   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:16.761   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:16.761   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:16.838   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:16.839   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:16.841   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:17.042   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:17.042   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:17.249   535  1624 I ActivityManager: Force stopping app.minimalpomodoro appid=10105 user=0: from pid 4362
+12-25 12:26:17.250   535  1624 I ActivityManager: Killing 4302:app.minimalpomodoro/u0a105 (adj 100): stop app.minimalpomodoro due to from pid 4362
+12-25 12:26:17.252   535   535 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:17.252   535   535 W NotificationListeners: 0 notification listener binding died: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:17.257   535   535 V NotificationListeners: enabling notification listener for 0: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:17.258   535   535 E NotificationListeners: notification listener ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive} could not be unbound
+12-25 12:26:17.259   535   535 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=app.minimalpomodoro/.KeepAlive (has extras) }
+12-25 12:26:17.259   535   535 W ActivityManager: ProcessRecord{41df00b 0:app.minimalpomodoro/u0a105} is attached to a previous process 4302
+12-25 12:26:17.263   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:17.268   535  4300 V ActivityManager: Got obituary of 4302:app.minimalpomodoro
+12-25 12:26:17.268   535  1000 I WindowManager: WIN DEATH: Window{e8ac30 u0 PomodoroWindow}
+12-25 12:26:17.268   535  1000 W InputManager-JNI: Input channel object 'e8ac30 PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:26:17.292   535   579 I ActivityManager: Start proc 4368:app.minimalpomodoro/u0a105 for service {app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:17.304   535   535 I NotificationService: Cannot find enqueued record for key: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:17.328  4368  4368 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:26:17.335  4368  4368 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase break, läuft)
+12-25 12:26:17.338  4368  4368 I Pomodoro: Vorher beendet um 25.12. 12:26:17: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, stop app.minimalpomodoro due to from pid 4362)
+12-25 12:26:17.341   535   535 V NotificationListeners: 0 notification listener service connected: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:17.346  4368  4368 I Pomodoro: Schutz verbunden
+12-25 12:26:17.351   535  4367 I ActivityManager: Background started FGS: Allowed [callingPackage: app.minimalpomodoro; callingUid: 10105; uidState: BFGS; intent: Intent { cmp=app.minimalpomodoro/.TimerService }; code:PROC_STATE_BFGS; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+12-25 12:26:17.352   535  1000 W ProcessStats: Tracking association SourceState{12bab5a system/1000 BTopFgs #983} whose proc state 2 is better than process ProcessState{f69918b app.minimalpomodoro/10105 pkg=app.minimalpomodoro} proc state 3 (16 skipped)
+12-25 12:26:17.356  4368  4368 I Pomodoro: Dienst gestartet
+12-25 12:26:17.371   535  4367 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.minimalpomodoro/.TimerService
+12-25 12:26:17.390   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:17.390   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:17.390   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:17.574   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:17.575   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:17.579   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:17.599   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:17.608   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:17.616   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:17.635   535   535 I NotificationService: Cannot find enqueued record for key: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:17.859   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:17.859   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|android|0|com.android.server.wm.AlertWindowNotification - app.minimalpomodoro|1000
+12-25 12:26:22.143   535   535 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=app.minimalpomodoro/.KeepAlive (has extras) }
+12-25 12:26:22.144   535   535 V NotificationListeners: 0 notification listener service connected: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:22.144  4368  4368 I Pomodoro: Schutz verbunden
+12-25 12:26:22.351   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:22.351   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:22.353   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:24.286   535   535 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=app.minimalpomodoro/.KeepAlive (has extras) }
+12-25 12:26:24.287   535   535 V NotificationListeners: 0 notification listener service connected: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:24.288  4368  4368 I Pomodoro: Schutz verbunden
+12-25 12:26:24.494   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:24.494   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:24.496   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:26.446   535   535 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=app.minimalpomodoro/.KeepAlive (has extras) }
+12-25 12:26:26.447   535   535 V NotificationListeners: 0 notification listener service connected: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:26.448  4368  4368 I Pomodoro: Schutz verbunden
+12-25 12:26:26.654   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:26.654   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:26.655   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:27.253   535   535 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=app.minimalpomodoro/.KeepAlive (has extras) }
+12-25 12:26:27.254   535   535 V NotificationListeners: 0 notification listener service connected: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:26:27.255  4368  4368 I Pomodoro: Schutz verbunden
+12-25 12:26:27.462   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:27.462   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:27.464   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:28.668   535   578 W ProcessStats: Tracking association SourceState{12bab5a system/1000 BTopFgs #1018} whose proc state 2 is better than process ProcessState{f69918b app.minimalpomodoro/10105 pkg=app.minimalpomodoro} proc state 3 (14 skipped)
+12-25 12:26:47.172   535   578 W ProcessStats: Tracking association SourceState{12bab5a system/1000 BTopFgs #1022} whose proc state 2 is better than process ProcessState{f69918b app.minimalpomodoro/10105 pkg=app.minimalpomodoro} proc state 3 (1 skipped)
+12-25 12:26:47.386   754   754 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:47.386   754   754 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.minimalpomodoro|1|null|10105
+12-25 12:26:47.388   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:49.396  4368  4612 I Pomodoro: chime played, head=39690
+12-25 12:26:49.901   535  1624 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.minimalpomodoro/.MainActivity} from uid 0
+12-25 12:26:49.904   754   821 D StartingSurfaceDrawer: addSplashScreen app.minimalpomodoro theme=7f040000 task=17 suggestType=1
+12-25 12:26:50.188   754   843 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.minimalpomodoro
+12-25 12:26:50.446   535  3032 W InputManager-JNI: Input channel object '63aa19e PomodoroWindow (client)' was disposed without first being removed with the input manager!
+12-25 12:26:50.474   535   567 I ActivityTaskManager: Displayed app.minimalpomodoro/.MainActivity: +559ms
+12-25 12:26:50.475  4368  4368 I Pomodoro: Dienst beendet
+12-25 12:26:50.483   535  2720 W InputManager-JNI: Input channel object 'a490270 Splash Screen app.minimalpomodoro (client)' was disposed without first being removed with the input manager!
+12-25 12:26:52.479  4680  4680 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:26:52.481  4680  4680 I AndroidRuntime: Using default boot image
+12-25 12:26:52.481  4680  4680 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:26:52.535  4680  4680 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:26:53.553  4680  4680 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@15201; boundsInParent: Rect(0, 0 - 0, 51); boundsInScreen: Rect(930, 1286 - 930, 1337); packageName: app.minimalpomodoro; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:26:53.556  4680  4680 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@dda2; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:26:53.563  4680  4680 D AndroidRuntime: Shutting down VM
+12-25 12:26:55.567  4711  4711 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:26:55.569  4711  4711 I AndroidRuntime: Using default boot image
+12-25 12:26:55.569  4711  4711 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:26:55.623  4711  4711 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:26:56.648  4711  4711 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@dda3; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:26:56.650  4711  4711 D AndroidRuntime: Shutting down VM
+12-25 12:26:57.555  4741  4741 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:26:57.557  4741  4741 I AndroidRuntime: Using default boot image
+12-25 12:26:57.558  4741  4741 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:26:57.611  4741  4741 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:26:58.638  4741  4741 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ddae; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:26:58.641  4741  4741 D AndroidRuntime: Shutting down VM
+12-25 12:27:00.625  4771  4771 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:00.627  4771  4771 I AndroidRuntime: Using default boot image
+12-25 12:27:00.627  4771  4771 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:00.682  4771  4771 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:01.707  4771  4771 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ddb8; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:01.710  4771  4771 D AndroidRuntime: Shutting down VM
+12-25 12:27:02.588  4791  4791 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:02.590  4791  4791 I AndroidRuntime: Using default boot image
+12-25 12:27:02.590  4791  4791 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:02.644  4791  4791 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:03.665  4791  4791 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ddc0; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:03.667  4791  4791 D AndroidRuntime: Shutting down VM
+12-25 12:27:04.557  4814  4814 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:04.559  4814  4814 I AndroidRuntime: Using default boot image
+12-25 12:27:04.559  4814  4814 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:04.613  4814  4814 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:05.637  4814  4814 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ddce; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:05.641  4814  4814 D AndroidRuntime: Shutting down VM
+12-25 12:27:07.539  4841  4841 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:07.541  4841  4841 I AndroidRuntime: Using default boot image
+12-25 12:27:07.541  4841  4841 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:07.599  4841  4841 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:08.620  4841  4841 D AndroidRuntime: Shutting down VM
+12-25 12:27:09.606   535   681 W InputManager-JNI: Input channel object '180888f app.minimalpomodoro/app.minimalpomodoro.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 12:27:09.920  4867  4867 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:09.922  4867  4867 I AndroidRuntime: Using default boot image
+12-25 12:27:09.922  4867  4867 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:09.977  4867  4867 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:11.001  4867  4867 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@dddb; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:11.005  4867  4867 D AndroidRuntime: Shutting down VM
+12-25 12:27:14.371  4919  4919 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:14.373  4919  4919 I AndroidRuntime: Using default boot image
+12-25 12:27:14.373  4919  4919 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:14.432  4919  4919 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:15.489  4919  4919 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@dde4; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:15.492  4919  4919 D AndroidRuntime: Shutting down VM
+12-25 12:27:17.228  4955  4955 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:17.230  4955  4955 I AndroidRuntime: Using default boot image
+12-25 12:27:17.230  4955  4955 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:17.284  4955  4955 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:18.327  4955  4955 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ddee; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:18.332  4955  4955 D AndroidRuntime: Shutting down VM
+12-25 12:27:23.186  5005  5005 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:23.188  5005  5005 I AndroidRuntime: Using default boot image
+12-25 12:27:23.188  5005  5005 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:23.241  5005  5005 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:24.272  5005  5005 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@659f0; boundsInParent: Rect(0, 0 - 1770, 51); boundsInScreen: Rect(45, 155 - 1815, -66); packageName: app.minimalpomodoro; className: android.widget.TextView; text: Dauer in Minuten; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:24.273  5005  5005 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@65db1; boundsInParent: Rect(0, 0 - 1770, 120); boundsInScreen: Rect(45, 155 - 1815, 69); packageName: app.minimalpomodoro; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:24.274  5005  5005 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@68e7e; boundsInParent: Rect(0, 0 - 1770, 38); boundsInScreen: Rect(45, 155 - 1815, 118); packageName: app.minimalpomodoro; className: android.widget.TextView; text: Long Break vorschlagen nach so vielen Pomodoros, 0 = nie.; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:24.275  5005  5005 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ddfa; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:24.280  5005  5005 D AndroidRuntime: Shutting down VM
+12-25 12:27:38.277  5099  5099 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:38.279  5099  5099 I AndroidRuntime: Using default boot image
+12-25 12:27:38.279  5099  5099 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:38.332  5099  5099 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:39.349  5099  5099 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@88d0d; boundsInParent: Rect(0, 0 - 0, 51); boundsInScreen: Rect(465, 1304 - 465, 1355); packageName: app.minimalpomodoro; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:39.350  5099  5099 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@de01; boundsInParent: Rect(0, 0 - 930, 96); boundsInScreen: Rect(0, 2384 - 930, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:39.354  5099  5099 D AndroidRuntime: Shutting down VM
+12-25 12:27:41.259  5136  5136 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:41.261  5136  5136 I AndroidRuntime: Using default boot image
+12-25 12:27:41.261  5136  5136 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:41.325  5136  5136 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:42.349  5136  5136 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@de0a; boundsInParent: Rect(0, 0 - 930, 96); boundsInScreen: Rect(0, 2384 - 930, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:42.354  5136  5136 D AndroidRuntime: Shutting down VM
+12-25 12:27:44.256  5171  5171 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:44.259  5171  5171 I AndroidRuntime: Using default boot image
+12-25 12:27:44.259  5171  5171 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:44.315  5171  5171 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:45.334  5171  5171 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@de14; boundsInParent: Rect(0, 0 - 930, 96); boundsInScreen: Rect(0, 2384 - 930, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:45.336  5171  5171 D AndroidRuntime: Shutting down VM
+12-25 12:27:47.396   535   578 I ActivityManager: Force stopping app.minimalpomodoro appid=10105 user=-1: deletePackageX
+12-25 12:27:47.396   535   578 I ActivityManager: Killing 4368:app.minimalpomodoro/u0a105 (adj 0): stop app.minimalpomodoro due to deletePackageX
+12-25 12:27:47.396   535   535 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:27:47.396   535   535 W NotificationListeners: 0 notification listener binding died: ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:27:47.396   535   578 W ActivityTaskManager: Force removing ActivityRecord{9bfda22 u0 app.minimalpomodoro/.MainActivity t17 f}}: app died, no saved state
+12-25 12:27:47.406   535   578 W InputManager-JNI: Input channel object '456af88 app.minimalpomodoro/app.minimalpomodoro.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 12:27:47.601   535  1624 D NotificationListeners: Removing active service ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+12-25 12:27:47.601   535  2720 V ActivityManager: Got obituary of 4368:app.minimalpomodoro
+12-25 12:27:47.722   535   600 I ActivityManager: Force stopping app.minimalpomodoro appid=10105 user=0: pkg removed
+12-25 12:27:47.799  1301  1301 I MediaProvider: Invalidating LocalCallingIdentity cache for package app.minimalpomodoro. Reason: package android.intent.action.PACKAGE_REMOVED
+12-25 12:27:47.803   535   567 D CompanionDeviceManagerService: onPackageRemoved(packageName = app.minimalpomodoro, uid = 10105)
+12-25 12:27:47.806   535   645 V StorageManagerService: Package app.minimalpomodoro does not have legacy storage
+12-25 12:27:47.810   535   626 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=app.minimalpomodoro
+12-25 12:27:47.820   535   578 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:app.minimalpomodoro flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-25 12:27:47.829   535   535 W WifiService: Couldn't get PackageInfo for package:app.minimalpomodoro
+12-25 12:27:47.829   535   535 D WifiService: Remove settings for package:app.minimalpomodoro
+12-25 12:27:47.829   535   535 I GameManagerService: Disabling downscale for app.minimalpomodoro
+12-25 12:27:47.830   535   688 D WifiConfigManager: Remove all networks for app ApplicationInfo{fca2d2 app.minimalpomodoro}
+12-25 12:27:47.835   535   535 I Telecom : CarModeTracker: Package app.minimalpomodoro is not tracked.: SSH.oR@AY8
+12-25 12:27:47.841   535   688 I PasspointManager: No app ops listener found for app.minimalpomodoro
+12-25 12:27:47.847   535   535 I ConditionProviders: Disallowing condition provider app.minimalpomodoro (userSet: true)
+12-25 12:27:47.848   535   600 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~b0BWNDR9gy3iBOwRJ8HGXg==/app.minimalpomodoro-IinZRrmx3yO0DvmrMKHLag==/base.apk pkg=app.minimalpomodoro isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~b0BWNDR9gy3iBOwRJ8HGXg==/app.minimalpomodoro-IinZRrmx3yO0DvmrMKHLag==/oat classLoaderContext=PCL[]{}
+12-25 12:27:47.848   472   483 V installd: DexInv: --- BEGIN '/data/app/~~b0BWNDR9gy3iBOwRJ8HGXg==/app.minimalpomodoro-IinZRrmx3yO0DvmrMKHLag==/base.apk' ---
+12-25 12:27:47.848   472   483 V installd: Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~b0BWNDR9gy3iBOwRJ8HGXg==/app.minimalpomodoro-IinZRrmx3yO0DvmrMKHLag==/oat/x86_64/base.odex
+12-25 12:27:47.869  5235  5235 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~b0BWNDR9gy3iBOwRJ8HGXg==/app.minimalpomodoro-IinZRrmx3yO0DvmrMKHLag==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~b0BWNDR9gy3iBOwRJ8HGXg==/app.minimalpomodoro-IinZRrmx3yO0DvmrMKHLag== --class-loader-context=PCL[]{} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:33 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+12-25 12:27:47.869  5235  5235 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~b0BWNDR9gy3iBOwRJ8HGXg==/app.minimalpomodoro-IinZRrmx3yO0DvmrMKHLag== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+12-25 12:27:47.881  1072  1072 D Launcher.Model: package removed received app.minimalpomodoro
+12-25 12:27:47.926   472   483 V installd: DexInv: --- END '/data/app/~~b0BWNDR9gy3iBOwRJ8HGXg==/app.minimalpomodoro-IinZRrmx3yO0DvmrMKHLag==/base.apk' (success) ---
+12-25 12:27:47.927   535   600 V BackupManagerService: [UserID:0] restoreAtInstall pkg=app.minimalpomodoro token=3 restoreSet=0
+12-25 12:27:47.933  1301  1301 I MediaProvider: Invalidating LocalCallingIdentity cache for package app.minimalpomodoro. Reason: package android.intent.action.PACKAGE_ADDED
+12-25 12:27:47.942   742   742 D MediaPlayerList: Name of package changed: app.minimalpomodoro
+12-25 12:27:47.979   938   938 D ImsResolver: maybeAddedImsService, packageName: app.minimalpomodoro
+12-25 12:27:47.996   535  1629 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.minimalpomodoro/.MainActivity} from uid 0
+12-25 12:27:48.010  1301  1807 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:app.minimalpomodoro flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-25 12:27:48.011   535   579 I ActivityManager: Start proc 5273:app.minimalpomodoro/u0a106 for pre-top-activity {app.minimalpomodoro/app.minimalpomodoro.MainActivity}
+12-25 12:27:48.012  1301  1807 D MediaProvider: Deleted 0 Android/media items belonging to app.minimalpomodoro on /data/user/0/com.android.providers.media.module/databases/external.db
+12-25 12:27:48.016  1301  1807 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:app.minimalpomodoro flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-25 12:27:48.040  5273  5273 V GraphicsEnvironment: ANGLE Developer option for 'app.minimalpomodoro' set to: 'default'
+12-25 12:27:48.048   535  4198 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.minimalpomodoro flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-25 12:27:48.048   535   578 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.minimalpomodoro flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-25 12:27:48.076  5273  5273 I Pomodoro: App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase idle)
+12-25 12:27:48.386  1072  1100 D PackageUpdatedTask: Removing app iconapp.minimalpomodoro
+12-25 12:27:48.777   535   567 I ActivityTaskManager: Displayed app.minimalpomodoro/.MainActivity: +698ms
+12-25 12:27:48.789   535   571 I WindowManager: Screen frozen for +1s603ms due to Window{5473da9 u0 app.minimalpomodoro/app.minimalpomodoro.MainActivity}
+12-25 12:27:50.223  5306  5306 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:50.225  5306  5306 I AndroidRuntime: Using default boot image
+12-25 12:27:50.225  5306  5306 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:50.281  5306  5306 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:51.298  5306  5306 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b4d0; boundsInParent: Rect(0, 0 - 0, 51); boundsInScreen: Rect(930, 1352 - 930, 1403); packageName: app.minimalpomodoro; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:51.300  5306  5306 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c795; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:51.305  5306  5306 D AndroidRuntime: Shutting down VM
+12-25 12:27:52.148  5273  5273 I Pomodoro: Dienst gestartet
+12-25 12:27:53.011  5338  5338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 12:27:53.013  5338  5338 I AndroidRuntime: Using default boot image
+12-25 12:27:53.013  5338  5338 I AndroidRuntime: Leaving lock profiling enabled
+12-25 12:27:53.068  5338  5338 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 12:27:54.093  5338  5338 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c79e; boundsInParent: Rect(0, 0 - 1860, 112); boundsInScreen: Rect(0, 2368 - 1860, 2480); packageName: app.minimalpomodoro; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: android:id/navigationBarBackground; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-25 12:27:54.097  5338  5338 D AndroidRuntime: Shutting down VM

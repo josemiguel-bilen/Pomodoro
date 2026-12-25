@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Pomodoro
+V2 Signer: certificate SHA-256 digest: 1e7141ad2532627db5ce84c05ae6deee96134fc0baa9d8ab420d8d695afbd141
+V2 Signer: certificate SHA-1 digest: 034c7918ab088fc84ef05b4b169d01327f7f532b
+V2 Signer: certificate MD5 digest: 7f2925f0a76459ad77d77bd06f491892
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0145fb44afe2ebc5bf07e13bd2f03dbd0e62db485a93fd81eb9e4e90af1355af
+V2 Signer: public key SHA-1 digest: 0b290269ba32dab65df5fb7d2767f6abeea5148d
+V2 Signer: public key MD5 digest: 10e9071f0a1024b566de53396cbddd58

@@ -1,0 +1,107 @@
+Android 12
+Physical size: 2560x1600
+Override size: 1860x2480
+ Physical density: 320
+Override density: 300
+
+OK      Hinweis auf Fenster-Erlaubnis 
+OK      Fenster im Leerlauf über anderer App 
+OK      Start im Fenster 
+OK      Pause im Fenster 
+OK      Weiter im Fenster 
+OK      Ende wird erkannt 
+OK      Genau ein Eintrag mit voller Dauer 
+OK      Ton gespielt 
+OK      Short/Long zur Wahl 
+OK      Break läuft 
+OK      Break übersprungen 
+OK      Fenster verschiebbar 
+OK      Fenster ausgeblendet 
+OK      Kein Fenster, solange die App offen ist 
+OK      Wecker weckt die beendete App im Tiefschlaf 
+OK      Eintrag auch nach beendetem Prozess 
+OK      Läuft nach App-Update weiter 
+OK      Drei Einträge 
+OK      Fenster während des Pomodoros 
+OK      Fenster nach beendetem Dienst kurz weg 
+OK      Wächter holt beendeten Dienst zurück 
+OK      Protokoll: Wächter 
+OK      Vom System entferntes Fenster kommt zurück 
+OK      Protokoll: Fenster entfernt 
+OK      Fenster nach beendetem Prozess wieder da 
+OK      Protokoll nennt Endgrund 
+OK      Pomodoro läuft weiter 
+OK      Endwecker gestellt 
+OK      Stopp löscht Fenster und Wecker 
+OK      Ohne Schutz kommt nichts zurück 
+OK      App bietet den Schutz an 
+      app.minimalpomodoro/app.minimalpomodoro.KeepAlive (user: 0 isPrimary: true)
+      userId=0 value={app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+      ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+      ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive} (user 0): android.service.notification.INotificationListener$Stub$Proxy@8979375
+      userId=0 value={android.ext.services/android.ext.services.notification.Assistant, com.android.camera2, app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+OK      Hinweis verschwindet mit dem Schutz 
+OK      Fenster vor Stopp 1 
+        nach 0.6 s
+OK      Fenster nach Stopp 1 von selbst zurück 
+OK      Endwecker nach Stopp 1 neu gestellt 
+OK      Fenster vor Stopp 2 
+        nach 0.6 s
+OK      Fenster nach Stopp 2 von selbst zurück 
+OK      Endwecker nach Stopp 2 neu gestellt 
+OK      Fenster vor Stopp 3 
+        nach 0.6 s
+OK      Fenster nach Stopp 3 von selbst zurück 
+OK      Endwecker nach Stopp 3 neu gestellt 
+OK      Pomodoro läuft nach den Stopps weiter 
+25.12. 12:22:12  App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase idle)
+25.12. 12:22:18  Dienst gestartet
+25.12. 12:22:47  Dienst beendet
+25.12. 12:22:51  Dienst gestartet
+25.12. 12:22:55  App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+25.12. 12:22:55  Vorher beendet um 25.12. 12:22:54: vom System beendet (Signal) (Wichtigkeit 125)
+25.12. 12:22:55  Dienst gestartet
+25.12. 12:23:32  App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+25.12. 12:23:32  Vorher beendet um 25.12. 12:23:32: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 100, stop app.minimalpomodoro due to installPackageLI)
+25.12. 12:23:32  Dienst gestartet
+25.12. 12:24:25  Dienst beendet (Phase focus)
+25.12. 12:25:39  Wächter: Dienst fehlte, wird neu gestartet
+25.12. 12:25:39  Dienst gestartet
+25.12. 12:25:39  Fenster vom System entfernt, wird neu gezeigt
+25.12. 12:25:42  App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+25.12. 12:25:42  Vorher beendet um 25.12. 12:25:41: vom System beendet (Signal) (Wichtigkeit 125)
+25.12. 12:25:42  Dienst gestartet
+25.12. 12:25:58  App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+25.12. 12:25:58  Vorher beendet um 25.12. 12:25:42: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, stop app.minimalpomodoro due to from pid 4006)
+25.12. 12:25:58  Dienst gestartet
+25.12. 12:26:07  Schutz verbunden
+25.12. 12:26:12  App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+25.12. 12:26:12  Vorher beendet um 25.12. 12:26:12: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, stop app.minimalpomodoro due to from pid 4195)
+25.12. 12:26:12  Schutz verbunden
+25.12. 12:26:12  Dienst gestartet
+25.12. 12:26:14  App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+25.12. 12:26:14  Vorher beendet um 25.12. 12:26:14: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, stop app.minimalpomodoro due to from pid 4246)
+25.12. 12:26:14  Schutz verbunden
+25.12. 12:26:14  Dienst gestartet
+25.12. 12:26:16  App-Prozess gestartet (Android SDK built for x86_64, Android 12, Phase focus, läuft)
+25.12. 12:26:16  Vorher beendet um 25.12. 12:26:16: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, stop app.minimalpomodoro due to from pid 4297)
+25.12. 12:26:16  Schutz verbunden
+25.12. 12:26:16  Dienst gestartet
+
+OK      Pause läuft 
+        nach 0.6 s
+OK      Fenster nach Stopp in der Pause zurück 
+OK      Signal kommt trotz Stopp 
+OK      Pause ist zu Ende 
+OK      Boox lädt Laptop-Zeiten 
+OK      Laptop lädt Boox-Zeiten 
+OK      Boox-Protokoll kommt am Laptop an 
+OK      Boox übernimmt Aufgaben vom Laptop 
+OK      Statistik zählt beide Geräte 
+OK      Laptop-Eintrag in der Liste 
+OK      Löschen auf dem Boox kommt am Laptop an 
+OK      Nachtragen mit 1:30 = 90 min 
+OK      Signierte APK läuft 
+OK      Kein Absturz 
+
+Alles bestanden

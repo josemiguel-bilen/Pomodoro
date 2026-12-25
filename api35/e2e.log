@@ -1,0 +1,108 @@
+Android 15
+Physical size: 2560x1600
+Override size: 1860x2480
+ Physical density: 320
+Override density: 300
+
+FEHLER  Hinweis auf Fenster-Erlaubnis 
+OK      Fenster im Leerlauf über anderer App 
+ANR-Dialog geschlossen
+OK      Start im Fenster 
+OK      Pause im Fenster 
+OK      Weiter im Fenster 
+OK      Ende wird erkannt 
+OK      Genau ein Eintrag mit voller Dauer 
+OK      Ton gespielt 
+OK      Short/Long zur Wahl 
+OK      Break läuft 
+OK      Break übersprungen 
+OK      Fenster verschiebbar 
+OK      Fenster ausgeblendet 
+OK      Kein Fenster, solange die App offen ist 
+OK      Wecker weckt die beendete App im Tiefschlaf 
+OK      Eintrag auch nach beendetem Prozess 
+OK      Läuft nach App-Update weiter 
+OK      Drei Einträge 
+OK      Fenster während des Pomodoros 
+OK      Fenster nach beendetem Dienst kurz weg 
+OK      Wächter holt beendeten Dienst zurück 
+OK      Protokoll: Wächter 
+OK      Vom System entferntes Fenster kommt zurück 
+OK      Protokoll: Fenster entfernt 
+OK      Fenster nach beendetem Prozess wieder da 
+OK      Protokoll nennt Endgrund 
+OK      Pomodoro läuft weiter 
+OK      Endwecker gestellt 
+OK      Stopp löscht Fenster und Wecker 
+OK      Ohne Schutz kommt nichts zurück 
+OK      App bietet den Schutz an 
+      com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService:app.minimalpomodoro/app.minimalpomodoro.KeepAlive:com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener (user: 0 isPrimary: true)
+      userId=0 value={com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService, app.minimalpomodoro/app.minimalpomodoro.KeepAlive, com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener}
+      ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive}
+      ComponentInfo{app.minimalpomodoro/app.minimalpomodoro.KeepAlive} (user 0): android.service.notification.INotificationListener$Stub$Proxy@321b6b
+      userId=0 value={com.google.android.apps.diagnosticstool, com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService, com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService, com.google.android.apps.safetyhub, app.minimalpomodoro/app.minimalpomodoro.KeepAlive, com.google.intelligence.sense, com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener, com.google.android.apps.wellbeing, com.google.android.dialer, com.google.android.gms, com.google.android.settings.intelligence, com.google.android.GoogleCamera}
+OK      Hinweis verschwindet mit dem Schutz 
+OK      Fenster vor Stopp 1 
+        nach 0.6 s
+OK      Fenster nach Stopp 1 von selbst zurück 
+OK      Endwecker nach Stopp 1 neu gestellt 
+OK      Fenster vor Stopp 2 
+        nach 0.6 s
+OK      Fenster nach Stopp 2 von selbst zurück 
+OK      Endwecker nach Stopp 2 neu gestellt 
+OK      Fenster vor Stopp 3 
+        nach 0.6 s
+OK      Fenster nach Stopp 3 von selbst zurück 
+OK      Endwecker nach Stopp 3 neu gestellt 
+OK      Pomodoro läuft nach den Stopps weiter 
+25.12. 12:22:23  App-Prozess gestartet (sdk_gphone64_x86_64, Android 15, Phase idle)
+25.12. 12:22:49  Dienst gestartet
+25.12. 12:23:27  Dienst beendet
+25.12. 12:23:32  Dienst gestartet
+25.12. 12:23:39  App-Prozess gestartet (sdk_gphone64_x86_64, Android 15, Phase focus, läuft)
+25.12. 12:23:39  Vorher beendet um 25.12. 12:23:37: vom System beendet (Signal) (Wichtigkeit 125, )
+25.12. 12:23:39  Dienst gestartet
+25.12. 12:24:17  App-Prozess gestartet (sdk_gphone64_x86_64, Android 15, Phase focus, läuft)
+25.12. 12:24:17  Vorher beendet um 25.12. 12:24:15: App aktualisiert (Wichtigkeit 100, stop app.minimalpomodoro due to installPackageLI)
+25.12. 12:24:17  Dienst gestartet
+25.12. 12:25:11  Dienst beendet (Phase focus)
+25.12. 12:26:24  Wächter: Dienst fehlte, wird neu gestartet
+25.12. 12:26:24  Dienst gestartet
+25.12. 12:26:25  Fenster vom System entfernt, wird neu gezeigt
+25.12. 12:26:28  App-Prozess gestartet (sdk_gphone64_x86_64, Android 15, Phase focus, läuft)
+25.12. 12:26:28  Vorher beendet um 25.12. 12:26:27: vom System beendet (Signal) (Wichtigkeit 125, )
+25.12. 12:26:28  Dienst gestartet
+25.12. 12:26:44  App-Prozess gestartet (sdk_gphone64_x86_64, Android 15, Phase focus, läuft)
+25.12. 12:26:44  Vorher beendet um 25.12. 12:26:28: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, [FORCE STOP] stop app.minimalpomodoro due to from pid 6784)
+25.12. 12:26:45  Dienst gestartet
+25.12. 12:26:55  Schutz verbunden
+25.12. 12:27:01  App-Prozess gestartet (sdk_gphone64_x86_64, Android 15, Phase focus, läuft)
+25.12. 12:27:01  Vorher beendet um 25.12. 12:27:00: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, [FORCE STOP] stop app.minimalpomodoro due to from pid 7025)
+25.12. 12:27:01  Dienst gestartet
+25.12. 12:27:01  Schutz verbunden
+25.12. 12:27:03  App-Prozess gestartet (sdk_gphone64_x86_64, Android 15, Phase focus, läuft)
+25.12. 12:27:03  Vorher beendet um 25.12. 12:27:03: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, [FORCE STOP] stop app.minimalpomodoro due to from pid 7079)
+25.12. 12:27:03  Dienst gestartet
+25.12. 12:27:03  Schutz verbunden
+25.12. 12:27:05  App-Prozess gestartet (sdk_gphone64_x86_64, Android 15, Phase focus, läuft)
+25.12. 12:27:05  Vorher beendet um 25.12. 12:27:05: gestoppt (Stopp erzwingen oder Update) (Wichtigkeit 125, [FORCE STOP] stop app.minimalpomodoro due to from pid 7140)
+25.12. 12:27:05  Dienst gestartet
+25.12. 12:27:06  Schutz verbunden
+
+OK      Pause läuft 
+        nach 0.6 s
+OK      Fenster nach Stopp in der Pause zurück 
+OK      Signal kommt trotz Stopp 
+OK      Pause ist zu Ende 
+OK      Boox lädt Laptop-Zeiten 
+OK      Laptop lädt Boox-Zeiten 
+OK      Boox-Protokoll kommt am Laptop an 
+OK      Boox übernimmt Aufgaben vom Laptop 
+OK      Statistik zählt beide Geräte 
+OK      Laptop-Eintrag in der Liste 
+OK      Löschen auf dem Boox kommt am Laptop an 
+OK      Nachtragen mit 1:30 = 90 min 
+OK      Signierte APK läuft 
+OK      Kein Absturz 
+
+1 Fehler: ['Hinweis auf Fenster-Erlaubnis']
