@@ -163,8 +163,8 @@ public final class TimerService extends Service {
     }
 
     /**
-     * Wächter-Wecker: Beendet das System (z. B. das Boox beim Aufräumen) den Prozess, startet er
-     * Dienst und Fenster neu. Solange alles läuft, wird er jede Minute weiter nach hinten geschoben
+     * Wächter-Wecker: Beendet das System den Prozess (z. B. bei wenig Speicher), startet er Dienst
+     * und Fenster neu. „Stopp erzwingen“ löscht auch ihn, dafür gibt es KeepAlive. Solange alles läuft, wird er jede Minute weiter nach hinten geschoben
      * und klingelt nie. Weckt das Gerät nicht auf, kommt aber sofort, wenn es wieder an ist.
      */
     private void watch(boolean on) {

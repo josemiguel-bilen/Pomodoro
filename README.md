@@ -61,6 +61,9 @@ erlauben, dann bleibt der Timer als kleines Fenster über Anki und allen anderen
 
 - Fenster: antippen öffnet die App, am Text ziehen verschiebt es, × blendet es aus, bis
   der Pomodoro endet oder die App wieder geöffnet wird.
+- Das Boox stoppt Apps im Hintergrund mitunter ganz („Stopp erzwingen“). Mit
+  *Einstellungen → Schutz einschalten* (Benachrichtigungszugriff) startet Android die App
+  dann von selbst neu. Sie liest dabei keine Benachrichtigungen.
 - Das Ende meldet ein Wecker mit Ton; das Fenster wird dabei schwarz. Kommt das Signal
   zu spät, unter *Einstellungen* das Energiesparen für die App ausschalten.
 - Schwarz auf Weiß, Anzeige in Minuten: Der E-Ink-Bildschirm wird nur neu gezeichnet,

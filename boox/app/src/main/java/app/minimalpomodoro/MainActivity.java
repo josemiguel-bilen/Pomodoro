@@ -250,6 +250,8 @@ public final class MainActivity extends Activity {
             addWrapped(button("Erlauben", true, this::askOverlay), 10);
         }
 
+        if (Store.prefs(this).getBoolean("force_stopped", false) && !KeepAlive.allowed(this)) offerProtection();
+
         View space = new View(this);
         page.addView(space, new LinearLayout.LayoutParams(1, 0, 1));
 
@@ -513,16 +515,12 @@ public final class MainActivity extends Activity {
                     new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
                             Uri.parse("package:" + getPackageName())))), 8);
         }
-        if (Build.MANUFACTURER.toLowerCase(Locale.ROOT).contains("onyx")) {
-            note("Boox: Verschwindet das Fenster nach ein paar Minuten, friert das Boox die App ein. "
-                    + "Abhilfe: Einstellungen → Apps und Benachrichtigungen → Freeze-Einstellungen → "
-                    + "Pomodoro ausschalten. Außerdem das App-Symbol lange drücken → Optimieren → "
-                    + "„Im Hintergrund aktiv bleiben“ einschalten. Die Namen weichen je nach Firmware leicht ab.");
-            addWrapped(button("App-Einstellungen öffnen", false, () -> open(new Intent(
-                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())))), 8);
+        if (KeepAlive.allowed(this)) {
+            note("Schutz vor dem Aufräumen ist an: Stoppt das Boox die App, kommt sie von selbst zurück.");
         } else {
-            note("Bleibt das Signal trotzdem aus: das Einfrieren oder Aufräumen dieser App in den Geräteeinstellungen ausschalten.");
+            offerProtection();
         }
+        note("Boox: Zusätzlich hilft es, Pomodoro in den Freeze-Einstellungen auszuschalten.");
 
         heading("Aufgaben");
         JSONArray tasks = Store.tasks(this);
@@ -601,6 +599,29 @@ public final class MainActivity extends Activity {
         b.setChecked(on);
         b.setOnCheckedChangeListener((v, x) -> t.set(x));
         return b;
+    }
+
+    private void offerProtection() {
+        note("Dein Gerät stoppt Apps im Hintergrund, dann fehlen Fenster und Signal. Mit "
+                + "„Benachrichtigungszugriff“ startet Android Pomodoro danach von selbst neu. "
+                + "Pomodoro liest keine Benachrichtigungen, es braucht nur diese Verbindung."
+                + (Build.VERSION.SDK_INT >= 33 ? " Ist der Schalter grau: App-Info → ⋮ → "
+                + "„Eingeschränkte Einstellungen zulassen“." : ""));
+        addWrapped(button("Schutz einschalten", true, this::askProtection), 10);
+    }
+
+    private void askProtection() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            try {
+                startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+                        .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                                KeepAlive.name(this).flattenToString()));
+                return;
+            } catch (ActivityNotFoundException e) {
+                // dann die Liste aller Apps
+            }
+        }
+        open(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
     }
 
     private void askOverlay() {

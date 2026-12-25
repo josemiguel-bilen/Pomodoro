@@ -258,7 +258,36 @@ check("Fenster nach beendetem Prozess wieder da", wait(lambda: sh(f"pidof {PKG}"
                                                    and window(), 100), diag()[-600:])
 check("Protokoll nennt Endgrund", "Vorher beendet" in diag(), diag()[-600:])
 check("Pomodoro läuft weiter", phase() == "focus" and prefs().get("running") == "true", prefs())
-print(diag()[-1500:], flush=True)
+
+# --- „Stopp erzwingen“ durch einen Systemdienst, wie es das Boox-Protokoll zeigt
+def alarms():
+    return sh("dumpsys alarm").count(f"{PKG}/.AlarmReceiver")
+
+
+check("Endwecker gestellt", alarms() > 0)
+sh(f"am force-stop {PKG}")
+check("Stopp löscht Fenster und Wecker", wait(lambda: not window(), 5) and alarms() == 0, alarms())
+time.sleep(15)
+check("Ohne Schutz kommt nichts zurück", not window() and not sh(f"pidof {PKG}").strip())
+launch()
+check("App bietet den Schutz an", wait(lambda: find("Schutz einschalten")), diag()[-600:])
+shot("06b-schutz")
+tap("Schutz einschalten")
+time.sleep(2)
+shot("06c-benachrichtigungszugriff")
+sh(f"cmd notification allow_listener {PKG}/{PKG}.KeepAlive")
+launch()
+check("Hinweis verschwindet mit dem Schutz", wait(lambda: not find("Schutz einschalten")))
+for n in (1, 2, 3):   # das Boox stoppt die App alle paar Minuten, es muss jedes Mal klappen
+    other_app()
+    check(f"Fenster vor Stopp {n}", wait(window))
+    sh(f"am force-stop {PKG}")
+    gone, t0 = wait(lambda: not window(), 5), time.time()
+    check(f"Fenster nach Stopp {n} von selbst zurück", gone and wait(window, 45), diag()[-600:])
+    print(f"        nach {time.time() - t0:.0f} s", flush=True)
+    check(f"Endwecker nach Stopp {n} neu gestellt", wait(lambda: alarms() > 0, 5))
+check("Pomodoro läuft nach den Stopps weiter", phase() == "focus" and prefs().get("running") == "true", prefs())
+print(diag()[-3500:], flush=True)
 config(reset="1")   # ohne Eintrag beenden, damit die Zählung unten stimmt
 
 # --- Sync mit dem echten Laptop-Code
